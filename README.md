@@ -6,7 +6,7 @@
 
 **Website:** <https://rask-project.github.io/metronom/> — features, downloads and a guide to tempo, time signatures and note values.
 
-A cross-platform metronome for desktop (Linux, Windows, macOS) and Android, built with **Qt 6** (Qt Quick / QML) and **C++23**. It uses the Material style on Android and Linux and a native-looking macOS style on macOS.
+A metronome for macOS and Android, built with **Qt 6** (Qt Quick / QML) and **C++23**. It uses the Material style on Android and a native-looking macOS style on macOS.
 
 ## Screenshots
 
@@ -96,7 +96,6 @@ What is not specific to a metronome comes from [Rask](https://github.com/rask-pr
 
 `Metronome` holds a Rask `ScreenLockInhibitor` while it plays:
 
-- **Linux** — D-Bus: `org.freedesktop.ScreenSaver` (KDE Plasma, most X11 desktops) and the `org.freedesktop.portal.Inhibit` portal (GNOME, Flatpak), on both X11 and Wayland.
 - **macOS** — IOKit power assertion.
 - **Android** — `FLAG_KEEP_SCREEN_ON` on the activity's window.
 
@@ -112,7 +111,7 @@ What is not specific to a metronome comes from [Rask](https://github.com/rask-pr
 
 ### Controls style
 
-The style is selected at run time in `main.cpp`: **Material** on Android and Linux, **`MacStyle`** on macOS. `MacStyle` (`MacStyle/`) builds on Qt's macOS style, whose controls are drawn by AppKit, and adds the controls it lacks or draws unlike a native app — `Button` (flat), `RoundButton`, `ToolButton`, `Tumbler`, `ToolTip`, `SwitchDelegate` and `ItemDelegate`.
+The style is selected at run time in `main.cpp`: **Material** on Android, **`MacStyle`** on macOS. `MacStyle` (`MacStyle/`) builds on Qt's macOS style, whose controls are drawn by AppKit, and adds the controls it lacks or draws unlike a native app — `Button` (flat), `RoundButton`, `ToolButton`, `Tumbler`, `ToolTip`, `SwitchDelegate` and `ItemDelegate`.
 
 ### Internationalization
 
@@ -120,7 +119,7 @@ The source language is English. Translations live in `translations/*.ts` (pt_BR,
 
 ### Build
 
-CMake (≥ 3.21) with Qt ≥ 6.10 (`Quick`, `QuickControls2`, `Multimedia`, `QmlIntegration`, `LinguistTools`; `DBus` on Linux). Clone with `--recurse-submodules` (or run `git submodule update --init`) to get `external/rask`. Android builds use the Gradle project under `android/`.
+CMake (≥ 3.21) with Qt ≥ 6.10 (`Quick`, `QuickControls2`, `Multimedia`, `QmlIntegration`, `LinguistTools`), on macOS or for Android. Clone with `--recurse-submodules` (or run `git submodule update --init`) to get `external/rask`. Android builds use the Gradle project under `android/`.
 
 ## AI-assisted development
 

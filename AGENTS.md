@@ -6,12 +6,13 @@ Guidance for AI agents working in this repository.
 
 - Metronom — a metronome app in **Qt 6 / QML** (Qt Quick + Material style).
 - Toolchain: C++23, Qt ≥ 6.10 (developed on 6.11/6.12), CMake ≥ 3.16 + Ninja.
-- Target platforms: **Android, macOS and Linux** (X11 and Wayland). Every change must keep all three building.
+- Target platforms: **Android and macOS**; `CMakeLists.txt` refuses to configure elsewhere. Every change must keep
+  both building.
 
 ## Structure
 
 - `CMakeLists.txt` — app target `metronom`, QML module `App` (`Main.qml`, `Splash.qml`, `Controls/`), translations,
-  install/deploy and Linux DEB packaging (CPack).
+  install/deploy.
 - `Metronom/` — static QML module `metronom_qml` (URI `Metronom`): the C++ types and their QML controls.
   - `Metronome` — audio engine (`QAudioSink`), beat scheduling, auto-increment.
   - `PlaybackService` — Android foreground service (`android/java/.../MetronomeService.java`) that keeps the
@@ -34,7 +35,7 @@ Guidance for AI agents working in this repository.
 - `site/` — the project's website (Jekyll, GitHub Pages: <https://rask-project.github.io/metronom/>); see
   `site/README.md`. Published by `.github/workflows/pages.yml`. In the app's five languages: its text is in
   `site/_data/i18n/<lang>.yml`, and a new string goes into every one of them.
-- `resources/` — icons theme, logo, macOS `metronom.icns`, `qtquickcontrols2.conf`, Linux `.desktop` template.
+- `resources/` — icons theme, logo, macOS `metronom.icns`, `qtquickcontrols2.conf`.
 - `scripts/` — `format-code.sh` (clang-format), `make-macos-icon.sh` (regenerates the `.icns`), `update-appcast.py`
   (adds a release to the Sparkle appcast; run by `release.yml`), `site-assets.sh` / `site-serve.sh` (the website).
 - `translations/` — `.ts` files (pt_BR, es_ES, fr_FR, it_IT).
@@ -50,15 +51,6 @@ cmake -B build/Qt_6_12_0_for_macOS_Debug -G Ninja \
   -DCMAKE_PREFIX_PATH=/opt/Qt/6.12.0/macos -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build build/Qt_6_12_0_for_macOS_Debug
 open build/Qt_6_12_0_for_macOS_Debug/metronom.app
-
-# Linux (kit: Qt 6.11.2 gcc_64)
-cmake -B build/Desktop_Qt_6_11_2_Debug -G Ninja \
-  -DCMAKE_PREFIX_PATH=/opt/Qt/6.11.2/gcc_64 -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/Desktop_Qt_6_11_2_Debug
-./build/Desktop_Qt_6_11_2_Debug/metronom
-# DEB package (installs under /opt/metronom)
-cmake -B build/release -G Ninja -DCMAKE_PREFIX_PATH=/opt/Qt/6.11.2/gcc_64 -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_INSTALL_PREFIX=/opt/metronom && cmake --build build/release && cpack --config build/release/CPackConfig.cmake
 
 # Android (needs ANDROID_SDK_ROOT and ANDROID_NDK_ROOT)
 /opt/Qt/6.12.0/android_arm64_v8a/bin/qt-cmake -B build/android -G Ninja \
@@ -91,7 +83,7 @@ Qt Creator opens the project directly with the matching kit.
 - **`std::shared_ptr` is forbidden** (and `std::make_shared`, `std::weak_ptr`, `QSharedPointer`). If the logic seems
   to need shared ownership, rethink it so one object owns the thing and the others borrow it.
 - **Raw pointers are forbidden** — no `new`/`delete`, no owning raw pointers. Exceptions: the non-owning `const T *`
-  above, and pointers required by C/platform APIs (Wayland, XCB, IOKit, JNI). Wrap C handles in `std::unique_ptr` with
+  above, and pointers required by C/platform APIs (IOKit, JNI). Wrap C handles in `std::unique_ptr` with
   a custom deleter (as Rask's `ScreenLockInhibitor` does with its `CFString`).
 - **Exceptions are forbidden** — no `throw`, `try` or `catch`.
 - **Error handling:** fallible operations return `std::expected<T, E>` with a concrete error type (or `bool`/
@@ -126,7 +118,7 @@ Qt Creator opens the project directly with the matching kit.
 
 ## Controls style
 
-- Chosen at run time in `main.cpp` (`QQuickStyle::setStyle`): **Material** on Android and Linux (configured in
+- Chosen at run time in `main.cpp` (`QQuickStyle::setStyle`): **Material** on Android (configured in
   `resources/qtquickcontrols2.conf`), **MacStyle** on macOS with `macOS` as the explicit fallback style (its plugin is
   what keeps the palette in sync with the system and the colour scheme override).
 - Shared QML imports plain `QtQuick.Controls` and takes colours from `Theme`, never from `Material.*`. Only `Main.qml`
@@ -147,15 +139,15 @@ Qt Creator opens the project directly with the matching kit.
   `Metronome` while playing), `StatusBar` (Android status bar icons), `NativeWindow` (translucent macOS window;
   `supported` false elsewhere) and `Updater` (Sparkle, macOS).
 - On macOS the modules are shared libraries that `rask_embed_libraries()` copies (with Sparkle) into
-  `Contents/Frameworks`; on Linux and Android they are static and `qt_import_qml_plugins()` links their QML plugins.
+  `Contents/Frameworks`; on Android they are static and `qt_import_qml_plugins()` links their QML plugins.
 - After changing Rask, commit and push it there, then commit the new submodule commit here.
 
 ## Platform code
 
-- Use `Q_OS_MACOS`, `Q_OS_ANDROID` and `defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)` (Android also defines
-  `Q_OS_LINUX`). `Q_OS_*` macros only exist after a Qt header is included.
+- Use `Q_OS_MACOS` and `Q_OS_ANDROID` (not `Q_OS_LINUX`: Android defines it too). `Q_OS_*` macros only exist after a
+  Qt header is included.
 - Platform-specific libraries are linked per platform in `Metronom/CMakeLists.txt`: `Qt6::CorePrivate` (JNI helpers,
-  `PlaybackService`) on Android. Prefer Qt/D-Bus APIs over linking X11 or Wayland libraries directly.
+  `PlaybackService`) on Android.
 - `NativeWindow` (`Main.qml`, from Rask): on macOS the window uses `ExpandedClientAreaHint | NoTitleBarBackgroundHint`,
   a transparent `color` and the `Header` starts after the window buttons (`leadingInset`); elsewhere `supported` is
   false and the window is unchanged.
@@ -184,7 +176,6 @@ Qt Creator opens the project directly with the matching kit.
   - build number: alpha.N → N, beta.N → 100 + N, rc.N → 500 + N, release → 1000;
   - macOS `CFBundleVersion` = `MAJOR.MINOR.PATCH.<build>`, `CFBundleShortVersionString` = the tag;
   - Android `versionCode` = `((MAJOR * 100 + MINOR) * 100 + PATCH) * 10000 + <build>`, `versionName` = the tag;
-  - DEB version = the tag with `-` → `~` (so `1.2.0~beta.1` sorts before `1.2.0`).
 - To release: write `docs/releases/<tag>.md` (what changed, for users) and a post in `site/_posts/`, bump `project(... VERSION ...)` in the commit
   the tag points at, tag it (`git tag v1.1.0 && git push origin v1.1.0`), then reconfigure CMake so the new tag is
   picked up.
@@ -211,7 +202,6 @@ Qt Creator opens the project directly with the matching kit.
   - macOS: arm64 `.zip` + `.dmg` (deployment target 14.4) from the `package-macos` target, which installs to
     `build/<dir>/dist`, runs macdeployqt, prunes unused Qt parts (`cmake/PruneBundle.cmake`) and signs the bundle
     (ad hoc, or with `-DMETRONOM_CODESIGN_IDENTITY=<Developer ID>`); not notarized;
-  - Linux: `.deb` built on Ubuntu 24.04 (`cpack`, Qt deployed under `/opt/metronom`);
   - Android: arm64-v8a `.apk` + `.aab` (NDK r27c, JDK 17).
 - `ci.yml` runs it on pushes to `main` and on pull requests (packages as workflow artifacts); `release.yml` runs it
   on `v*` tags and publishes a GitHub Release (pre-release for `-alpha/-beta/-rc` tags).
@@ -238,7 +228,7 @@ Qt Creator opens the project directly with the matching kit.
 - No `NOLINT` to suppress findings — refactor the code instead.
 - Verify per file (needs `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`; with Homebrew's clang-tidy on macOS pass the SDK):
   `clang-tidy -p build/Qt_6_12_0_for_macOS_Debug --config-file=.clang-tidy --extra-arg=-isysroot$(xcrun --show-sdk-path) <file>`.
-  On macOS only the macOS branches of platform code are analysed — check Linux code on a Linux build.
+  On macOS only the macOS branches of platform code are analysed — check Android code on an Android build.
 - **`.mm` caveat:** clang-tidy 19 segfaults on `.mm` files while running
   `cppcoreguidelines-avoid-const-or-ref-data-members` (AST-matcher bug, not a code issue). Run `.mm` files with that
   single check disabled (`--checks=-cppcoreguidelines-avoid-const-or-ref-data-members`); all other checks still apply.

@@ -41,14 +41,11 @@ class Metronome : public QObject
     Q_PROPERTY(QList<qint32> tempoMarkings READ tempoMarkings CONSTANT)
     Q_PROPERTY(QString tempoMarking READ tempoMarking NOTIFY bpmChanged)
     Q_PROPERTY(QList<QString> audioDeviceNames READ audioDeviceNames CONSTANT)
-    Q_PROPERTY(
-        qint32 currentAudioDevice READ currentAudioDevice WRITE setCurrentAudioDevice NOTIFY currentAudioDeviceChanged
-    )
+    Q_PROPERTY(qint32 currentAudioDevice READ currentAudioDevice WRITE setCurrentAudioDevice NOTIFY
+                   currentAudioDeviceChanged)
     Q_PROPERTY(bool autoIncrement READ autoIncrement WRITE setAutoIncrement NOTIFY autoIncrementChanged)
-    Q_PROPERTY(
-        qint32 autoIncrementInterval READ autoIncrementInterval WRITE setAutoIncrementInterval NOTIFY
-            autoIncrementIntervalChanged
-    )
+    Q_PROPERTY(qint32 autoIncrementInterval READ autoIncrementInterval WRITE setAutoIncrementInterval NOTIFY
+                   autoIncrementIntervalChanged)
 
 public:
     // Values are persisted in the settings: append new ones, never reorder.

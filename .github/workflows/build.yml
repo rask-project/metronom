@@ -2,7 +2,6 @@ name: Build
 
 # Builds and packages every platform; called by ci.yml and release.yml.
 #   macOS   -> arm64 .zip + .dmg (package-macos target), ad-hoc signed
-#   Linux   -> .deb (Qt bundled under /opt/metronom)
 #   Android -> arm64-v8a .apk + .aab, release-signed when the keystore secrets
 #              are set, otherwise a debug build (installable for testing)
 
@@ -29,8 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-          submodules: recursive # external/rask # git describe --tags for the version
+          fetch-depth: 0 # git describe --tags for the version
+          submodules: recursive # external/rask
 
       - name: Install Qt
         uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
@@ -78,56 +77,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: metronom-macos
-          path: out/*
-          retention-days: 14
-
-  linux:
-    name: Linux (x86_64)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          submodules: recursive # external/rask
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          host: linux
-          target: desktop
-          arch: linux_gcc_64
-          modules: qtmultimedia
-          aqtversion: ${{ env.AQT_VERSION }}
-          cache: true
-
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            ninja-build libgl-dev libegl-dev libxkbcommon-dev libfontconfig1-dev libdbus-1-dev
-
-      - name: Configure
-        run: |
-          cmake -S . -B build/ci -G Ninja \
-            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX=/opt/metronom
-
-      - name: Build
-        run: cmake --build build/ci
-
-      - name: Package
-        run: |
-          VERSION=$(scripts/ci-version.sh)
-          (cd build/ci && cpack -G DEB)
-          mkdir -p out
-          mv build/ci/*.deb "out/Metronom-$VERSION-linux-amd64.deb"
-          dpkg-deb --info out/*.deb
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: metronom-linux
           path: out/*
           retention-days: 14
 

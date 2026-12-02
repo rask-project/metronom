@@ -20,7 +20,7 @@ jobs:
   # database, builds (so the generated moc units exist), then scans.
   sonar:
     name: SonarCloud
-    runs-on: ubuntu-24.04
+    runs-on: macos-26
     env:
       QT_VERSION: "6.12.0"
       AQT_VERSION: "==3.3.*"
@@ -34,18 +34,15 @@ jobs:
         uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
         with:
           version: ${{ env.QT_VERSION }}
-          host: linux
+          host: mac
           target: desktop
-          arch: linux_gcc_64
+          arch: clang_64
           modules: qtmultimedia
           aqtversion: ${{ env.AQT_VERSION }}
           cache: true
 
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            ninja-build libgl-dev libegl-dev libxkbcommon-dev libfontconfig1-dev libdbus-1-dev
+      - name: Install tools
+        run: brew install ninja
 
       - name: Configure (export the compilation database)
         run: |

@@ -14,7 +14,7 @@ nav:
 
 footer:
   tagline: "Norwegian for “metronome”."
-  note: "Built with Qt Quick and C++23 for macOS, Linux and Android. Open source under the MIT License on <a href=\"https://github.com/rask-project/metronom\">GitHub</a>."
+  note: "Built with Qt Quick and C++23 for macOS and Android. Open source under the MIT License on <a href=\"https://github.com/rask-project/metronom\">GitHub</a>."
 
 # Note values in running text (lower case) and as the app labels them.
 notes:
@@ -60,10 +60,10 @@ js:
 home:
   badge: "New to time signatures? Read how to use it"
   title: "Keep time. Feel every beat."
-  lead: "Metronom is a free, open-source metronome for macOS, Linux and Android: sample-accurate clicks, time signatures from 1/2 to 12/8, and subdivisions that split each beat the way you count it."
+  lead: "Metronom is a free, open-source metronome for macOS and Android: sample-accurate clicks, time signatures from 1/2 to 12/8, and subdivisions that split each beat the way you count it."
   download: "Download"
   guide: "How to use"
-  note: "Free and open source · macOS 14.4+ · Linux · Android"
+  note: "Free and open source · macOS 14.4+ · Android"
   version: "Version %v · "
   alt_light: "Metronom in the light theme, playing 4/4 in eighth notes at 120 BPM"
   alt_playing: "Metronom playing 4/4 at 120 BPM: the pendulum swings once per beat and the beat bar lights up beat by beat, the desktop showing blurred through the window"
@@ -79,7 +79,7 @@ home:
     sound: ["Three clicks", "An accent on the first beat of the bar, a medium click on the other beats and a soft click on the subdivisions."]
     bar: ["See the bar", "The beat bar shows one group per beat with a cell per note, and the pendulum swings once per beat."]
     rise: ["Speed up as you practise", "Auto-increment moves to the next tempo marking every 30 seconds to 10 minutes, so a passage gets faster as you play it."]
-    native: ["Native on every platform", "A see-through, blurred window and native controls on macOS; Material on Linux and Android. Light and dark themes everywhere."]
+    native: ["Native on every platform", "A see-through, blurred window and native controls on macOS; Material on Android. Light and dark themes everywhere."]
     keyboard: ["Hands on the instrument", "<kbd>Space</kbd> plays and stops, <kbd>↑</kbd> <kbd>↓</kbd> change the BPM, <kbd>Page Up</kbd> <kbd>Page Down</kbd> jump between markings."]
   notes_eyebrow: "Note values"
   notes_title: "Hear every eighth. Or every thirty-second."
@@ -113,7 +113,7 @@ home:
     - "<strong>Updates itself:</strong> signed updates download in the background and install when you quit."
   mac_alt: "The Settings dialog: turning on auto-increment shows its interval, then switching between the dark and the light theme"
   cta_title: "Try Metronom"
-  cta_lead: "Free and open source, for macOS, Linux and Android."
+  cta_lead: "Free and open source, for macOS and Android."
   cta_source: "Source on GitHub"
 
 features:
@@ -168,7 +168,7 @@ features:
   timing_text: "Metronom does not use a timer to click. Every click is placed at an exact sample of the audio stream, counted against the sound card's own clock, so there is no drift between the beat and what you hear, at any tempo and for any length of time."
   timing_list:
     - "Clicks are rendered once and mixed in; the audio path does no allocation and takes no locks."
-    - "While the metronome plays, <strong>the screen stays awake</strong> on macOS, Linux (X11 and Wayland) and Android."
+    - "While the metronome plays, <strong>the screen stays awake</strong> on macOS and Android."
   rise_text: "For working a passage up to speed: turn on <strong>Auto-increment BPM</strong> in Settings and choose an interval. While the metronome plays, each interval moves the tempo to the <strong>next tempo marking</strong> — for example Moderato 108 → Allegro 120 → Vivace 168 — until Prestissimo."
   rise_rows:
     - ["Interval", "30 seconds, 1, 2, 5 or 10 minutes"]
@@ -180,7 +180,7 @@ features:
     - ["<kbd>⌘,</kbd>", "Settings (macOS)"]
     - ["<kbd>⌘W</kbd> or <kbd>⌘Q</kbd>", "Quit (macOS)"]
   appearance_text: "<strong>Light or dark</strong>, chosen in Settings, independent of the system. Dialogs have a border and a shadow over a blurred, slightly dimmed page."
-  appearance_native: "On <strong>macOS</strong> the window is translucent and blurred, with the content running under the title bar, and uses native controls tinted with the app's orange. On <strong>Linux and Android</strong> it uses Material. The layout adapts to portrait and landscape: on a phone in landscape the metronome takes the left side and the controls stack on the right."
+  appearance_native: "On <strong>macOS</strong> the window is translucent and blurred, with the content running under the title bar, and uses native controls tinted with the app's orange. On <strong>Android</strong> it uses Material. The layout adapts to portrait and landscape: on a phone in landscape the metronome takes the left side and the controls stack on the right."
   appearance_alt_dark: "The main window in the dark theme, playing 4/4 in eighths, the desktop blurred through it"
   appearance_alt_light: "The main window in the light theme, playing 4/4 in eighths"
   settings_rows:
@@ -193,7 +193,6 @@ features:
   settings_alt_light: "Settings in the light theme"
   platforms_rows:
     - ["macOS", "14.4 or later, Apple Silicon"]
-    - ["Linux", "A <code>.deb</code> for Debian and Ubuntu 24.04+, X11 and Wayland"]
     - ["Android", "arm64 phones and tablets"]
   platforms_text: "One code base in Qt Quick and C++23. <a href=\"%base%download/\">Download →</a>"
   android_text: "On Android, Metronom keeps playing when you switch apps or turn the screen off."
@@ -291,8 +290,6 @@ download:
   version: "The latest version is %v."
   macos_text: "A disk image with the app. Signed updates from then on."
   macos_meta: ["macOS 14.4 or later", "Apple Silicon"]
-  linux_text: "A Debian package with Qt included, installed under <code>/opt/metronom</code>."
-  linux_meta: ["Debian, Ubuntu 24.04+", "x86-64", "X11 and Wayland"]
   android_text: "An APK to install on your phone or tablet."
   android_meta: ["arm64"]
   button: "Download %ext%"
@@ -302,8 +299,6 @@ download:
     - "The app is not notarized by Apple yet, so Gatekeeper blocks the first launch. Clear the quarantine flag once:"
     - "That is the only time: Metronom updates itself, and updates open without this step."
   macos_or: "or open it, then choose <strong>System Settings ▸ Privacy &amp; Security ▸ Open Anyway</strong>."
-  linux_title: "Install on Linux"
-  linux_after: "Metronom appears in your applications menu. The screen stays awake while it plays, on X11 and Wayland."
   android_title: "Install on Android"
   android_after: "Open the <code>.apk</code> on the device and allow installing from your browser or file manager when Android asks."
   source_title: "Build from source"

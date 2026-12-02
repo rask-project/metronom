@@ -49,7 +49,6 @@ jobs:
 
           - **macOS** (Apple Silicon, macOS 14.4+): open the `.dmg` and drag Metronom to Applications. The app is not
             notarized; clear the quarantine flag once: `xattr -dr com.apple.quarantine /Applications/metronom.app`.
-          - **Linux** (Debian/Ubuntu 24.04+): `sudo apt install ./Metronom-*-linux-amd64.deb`.
           - **Android**: install the `.apk`; the `.aab` is for Google Play.
           EOF
           # A stable release lists the changes since the previous stable one.

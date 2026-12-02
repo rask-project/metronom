@@ -1,7 +1,7 @@
 {%- include i18n.html -%}
 {%- assign d = t.download -%}
 {%- comment -%} key, title, icon, file pattern for site.js, extension {%- endcomment -%}
-{%- assign platforms = "macos|macOS|window|macos-arm64\.dmg$|.dmg,linux|Linux|display|linux-amd64\.deb$|.deb,android|Android|devices|android-arm64-v8a.*\.apk$|.apk" | split: "," -%}
+{%- assign platforms = "macos|macOS|window|macos-arm64\.dmg$|.dmg,android|Android|devices|android-arm64-v8a.*\.apk$|.apk" | split: "," -%}
 <div class="page container">
   <header class="page-header">
     <p class="eyebrow">{{ d.eyebrow }}</p>
@@ -34,10 +34,6 @@
       </li>
       <li>{{ d.macos_steps[2] }}</li>
     </ol>
-
-    <h2 id="linux">{{ d.linux_title }}</h2>
-    <div class="code-copy"><pre><code>sudo apt install ./Metronom-*-linux-amd64.deb</code></pre></div>
-    <p>{{ d.linux_after }}</p>
 
     <h2 id="android">{{ d.android_title }}</h2>
     <p>{{ d.android_after }}</p>
