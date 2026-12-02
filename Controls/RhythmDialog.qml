@@ -186,6 +186,8 @@ Dialog {
                 visible: control.metronome.gapTrainer
 
                 Label {
+                    Layout.fillWidth: true
+
                     text: qsTr("Play")
                     opacity: 0.6
                 }
@@ -197,8 +199,18 @@ Dialog {
 
                     onValueModified: control.metronome.playBars = value
                 }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 32
+                Layout.rightMargin: 16
+
+                visible: control.metronome.gapTrainer
 
                 Label {
+                    Layout.fillWidth: true
+
                     text: qsTr("Silent")
                     opacity: 0.6
                 }
