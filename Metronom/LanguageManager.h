@@ -26,6 +26,9 @@ public:
 
     Q_INVOKABLE void setLanguage(const QString &code);
 
+    // The saved choice, or the system language when it is one of ours; "en" (the source language) otherwise.
+    static QString appliedLanguage();
+
 signals:
     void currentLanguageChanged();
 

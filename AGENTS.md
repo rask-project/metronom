@@ -14,7 +14,10 @@ Guidance for AI agents working in this repository.
 - `CMakeLists.txt` — app target `metronom`, QML module `App` (`Main.qml`, `Splash.qml`, `Controls/`), translations,
   install/deploy.
 - `Metronom/` — static QML module `metronom_qml` (URI `Metronom`): the C++ types and their QML controls.
-  - `Metronome` — audio engine (`QAudioSink`), beat scheduling, auto-increment.
+  - `Metronome` — audio engine (`QAudioSink`), time signature, grouping, note values (tuplets included), accents,
+    subdivision pattern, swing, polyrhythm, count-in, silent bars, tap tempo, auto-increment.
+  - `Rhythm.h` — `rhythm::Pattern`, one bar as the audio thread plays it (beats of ticks, fixed-size arrays), built on
+    the GUI thread by `rhythm::build` and handed over by `rhythm::TripleBuffer` (lock-free, latched at each beat).
   - `PlaybackService` — Android foreground service (`android/java/.../MetronomeService.java`) that keeps the
     metronome playing in the background: a notification with Stop/Resume whose icon is the current note value
     (`android/res/drawable/ic_note_*.xml`); no-op elsewhere.
@@ -68,7 +71,7 @@ Qt Creator opens the project directly with the matching kit.
 - **Intentionally commented-out code** for testing parts in isolation is not a bug — confirm it's intentional before
   "fixing" it.
 - **Hot paths (audio callback, sample generation):** zero allocation, no locks, no logging; avoid needless
-  abstractions.
+  abstractions. Anything the audio thread needs goes into `rhythm::Pattern`, never read from `Metronome`'s GUI state.
 - **Design:** minimal solutions, no speculative fields or options.
 - No debug logging (`qDebug`) left in committed code.
 - **Commits and PRs:** never add `Co-authored-by` (or any other AI attribution trailer, e.g. "Generated with")

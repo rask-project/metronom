@@ -1,3 +1,5 @@
+#include "LanguageManager.h"
+
 #include <QGuiApplication>
 #include <QIcon>
 #include <QLocale>
@@ -54,16 +56,17 @@ int main(int argc, char *argv[])
     QGuiApplication::setWindowIcon(QIcon(":/resources/logo.png"));
 
     const QString chosenLanguage{QSettings().value("language").toString()};
-    const QLocale locale{chosenLanguage.isEmpty() ? QLocale::system() : QLocale(chosenLanguage)};
-    QLocale::setDefault(locale);
+    QLocale::setDefault(chosenLanguage.isEmpty() ? QLocale::system() : QLocale(chosenLanguage));
 
+    // English is the source language: it has no translation to load.
     QTranslator translator;
-    const QString qmPath{QStringLiteral(":/i18n/metronom_") + locale.name() + QStringLiteral(".qm")};
-    if (translator.load(qmPath)) {
-        app.installTranslator(&translator);
-        qInfo().noquote() << "Translation loaded:" << locale.name();
-    } else {
-        qWarning().noquote() << "No translation for locale:" << locale.name();
+    const QString language{LanguageManager::appliedLanguage()};
+    if (language != QStringLiteral("en")) {
+        if (translator.load(QStringLiteral(":/i18n/metronom_%1.qm").arg(language))) {
+            app.installTranslator(&translator);
+        } else {
+            qWarning().noquote() << "Missing translation:" << language;
+        }
     }
 
     // Set before any QML import: the Material import used for its attached theme must not select the style.

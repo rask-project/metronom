@@ -22,7 +22,7 @@ Window {
     readonly property bool compactPortrait: !isLandscape && layout.height - noteValueSelector.implicitHeight - bpmControl.Layout.minimumHeight - transport.implicitHeight - 2 * layout.rowSpacing < 200
     readonly property Item blurSourceItem: backgroundPage
     readonly property bool isAndroid: Qt.platform.os === "android"
-    readonly property bool dialogOpen: settingsDialog.visible || aboutDialog.visible || timeSignatureDialog.visible
+    readonly property bool dialogOpen: settingsDialog.visible || aboutDialog.visible || timeSignatureDialog.visible || rhythmDialog.visible
     // Keeps dialogs clear of the status and navigation bars on short (landscape) screens.
     readonly property real dialogMaximumHeight: height - backgroundPage.SafeArea.margins.top - backgroundPage.SafeArea.margins.bottom - 16
 
@@ -62,7 +62,17 @@ Window {
         property int numerator: 4
         property int denominator: 4
         property int noteValue: 0
+        property string grouping
+        property var accents: []
+        property var subdivisionPattern: []
+        property int swing: 50
+        property int polyrhythm: 0
+        property bool countIn: false
+        property bool gapTrainer: false
+        property int playBars: 3
+        property int muteBars: 1
 
+        // Each value is checked against the ones before it, so the order matters.
         Component.onCompleted: {
             if (!appSettings.autoSave) {
                 return;
@@ -71,7 +81,16 @@ Window {
             metronome.bpm = appSettings.bpm;
             metronome.numerator = appSettings.numerator;
             metronome.denominator = appSettings.denominator;
+            metronome.grouping = appSettings.grouping;
+            metronome.accents = appSettings.accents;
             metronome.noteValue = appSettings.noteValue;
+            metronome.subdivisionPattern = appSettings.subdivisionPattern;
+            metronome.swing = appSettings.swing;
+            metronome.polyrhythm = appSettings.polyrhythm;
+            metronome.countIn = appSettings.countIn;
+            metronome.gapTrainer = appSettings.gapTrainer;
+            metronome.playBars = appSettings.playBars;
+            metronome.muteBars = appSettings.muteBars;
         }
     }
 
@@ -109,6 +128,15 @@ Window {
         appSettings.numerator = metronome.numerator;
         appSettings.denominator = metronome.denominator;
         appSettings.noteValue = metronome.noteValue;
+        appSettings.grouping = metronome.grouping;
+        appSettings.accents = metronome.accents;
+        appSettings.subdivisionPattern = metronome.subdivisionPattern;
+        appSettings.swing = metronome.swing;
+        appSettings.polyrhythm = metronome.polyrhythm;
+        appSettings.countIn = metronome.countIn;
+        appSettings.gapTrainer = metronome.gapTrainer;
+        appSettings.playBars = metronome.playBars;
+        appSettings.muteBars = metronome.muteBars;
     }
 
     Page {
@@ -163,6 +191,9 @@ Window {
                 Layout.row: 0
                 Layout.column: window.isLandscape ? 1 : 0
                 Layout.minimumWidth: implicitWidth
+                Layout.maximumWidth: contentWidth
+                Layout.preferredHeight: implicitHeight
+                Layout.fillWidth: true
                 Layout.alignment: Qt.AlignHCenter
                 metronome: metronome
             }
@@ -195,7 +226,8 @@ Window {
 
                     Layout.fillWidth: !window.compactPortrait
                     Layout.fillHeight: true
-                    Layout.preferredWidth: playArea.width * 0.3
+                    // From the outer layout, which the window sizes: playArea's own width depends on this.
+                    Layout.preferredWidth: layout.width * 0.3
 
                     Metronom {
                         id: metronom
@@ -217,6 +249,7 @@ Window {
                     metronome: metronome
 
                     onTimeSignatureClicked: timeSignatureDialog.open()
+                    onRhythmClicked: rhythmDialog.open()
                 }
             }
 
@@ -345,6 +378,18 @@ Window {
 
     TimeSignatureDialog {
         id: timeSignatureDialog
+
+        width: window.width > 450 ? 450 : window.width * 0.95
+        height: Math.min(implicitHeight, window.dialogMaximumHeight)
+
+        anchors.centerIn: parent
+        parent: Overlay.overlay
+
+        metronome: metronome
+    }
+
+    RhythmDialog {
+        id: rhythmDialog
 
         width: window.width > 450 ? 450 : window.width * 0.95
         height: Math.min(implicitHeight, window.dialogMaximumHeight)

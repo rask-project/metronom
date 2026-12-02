@@ -5,9 +5,14 @@
 
 LanguageManager::LanguageManager(QObject *parent) : QObject(parent)
 {
+    m_current = QSettings().value(settingsKey).toString();
+    m_applied = appliedLanguage();
+}
+
+QString LanguageManager::appliedLanguage()
+{
     const QString saved{QSettings().value(settingsKey).toString()};
-    m_current = saved;
-    m_applied = saved.isEmpty() ? systemCode() : saved;
+    return saved.isEmpty() ? systemCode() : saved;
 }
 
 QStringList LanguageManager::languages() const

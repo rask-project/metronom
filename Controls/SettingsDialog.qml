@@ -62,7 +62,7 @@ Dialog {
             SwitchDelegate {
                 Layout.fillWidth: true
 
-                text: qsTr("Save the BPM, time signature and note value")
+                text: qsTr("Save the tempo and rhythm")
 
                 checked: control.settings.autoSave
                 onCheckedChanged: control.settings.autoSave = checked

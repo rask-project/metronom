@@ -39,6 +39,7 @@ Window {
         id: metronome
 
         property int bpm: 100
+        property int beatInterval: 60000 / bpm
         property int currentSubdivision: 0
         property bool running: false
 

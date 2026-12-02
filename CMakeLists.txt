@@ -135,6 +135,7 @@ qt_add_qml_module(${TARGET_NAME}
         Controls/DialogBackground.qml
         Controls/Header.qml
         Controls/SettingsDialog.qml
+        Controls/RhythmDialog.qml
         Controls/TimeSignatureDialog.qml
     IMPORTS TARGET metronom_qml
     # For qmllint, qmlcachegen and qt_import_qml_plugins(): where Rask's modules are built.
@@ -196,12 +197,14 @@ target_link_libraries(${TARGET_NAME}
 # macOS: Rask's libraries (and Sparkle) go into Contents/Frameworks; static elsewhere.
 rask_embed_libraries(${TARGET_NAME} LIBRARIES ${rask_libraries})
 
+# Only the app's own targets: Rask's strings are translated in Rask.
 qt_add_translations(${TARGET_NAME}
+    SOURCE_TARGETS ${TARGET_NAME} metronom_qml
     TS_FILES
-        translations/metronom_pt_BR.ts
-        translations/metronom_es_ES.ts
-        translations/metronom_fr_FR.ts
-        translations/metronom_it_IT.ts
+        ${CMAKE_CURRENT_SOURCE_DIR}/translations/metronom_pt_BR.ts
+        ${CMAKE_CURRENT_SOURCE_DIR}/translations/metronom_es_ES.ts
+        ${CMAKE_CURRENT_SOURCE_DIR}/translations/metronom_fr_FR.ts
+        ${CMAKE_CURRENT_SOURCE_DIR}/translations/metronom_it_IT.ts
 )
 
 install(TARGETS ${TARGET_NAME}

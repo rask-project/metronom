@@ -330,7 +330,7 @@ Item {
         target: swing
         property: "angle"
         to: -91.6
-        duration: 60000 / metronome.bpm
+        duration: metronome.beatInterval
         easing.type: Easing.InOutSine
     }
 
@@ -339,7 +339,7 @@ Item {
         target: swing
         property: "angle"
         to: 0
-        duration: 60000 / metronome.bpm
+        duration: metronome.beatInterval
         easing.type: Easing.InOutSine
     }
 

@@ -38,6 +38,8 @@ public class MetronomeService extends Service {
     private static final int[] NOTE_ICONS = {
         R.drawable.ic_note_quarter, R.drawable.ic_note_eighth, R.drawable.ic_note_sixteenth,
         R.drawable.ic_note_thirty_second, R.drawable.ic_note_half, R.drawable.ic_note_dotted_quarter,
+        R.drawable.ic_note_dotted_eighth, R.drawable.ic_note_triplet, R.drawable.ic_note_quintuplet,
+        R.drawable.ic_note_sextuplet, R.drawable.ic_note_duplet, R.drawable.ic_note_quartuplet,
     };
 
     // Set once the app is closed from the recents, so a late update does not bring the notification back.

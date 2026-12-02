@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 
-Row {
+// Scrolls sideways when the meter offers more note values than fit.
+ListView {
     id: root
 
     required property Metronome metronome
@@ -31,23 +32,57 @@ Row {
             [Metronome.ThirtySecond]: {
                 iconName: "thirty-second-note",
                 label: qsTr("Thirty Second")
+            },
+            [Metronome.DottedEighth]: {
+                iconName: "dotted-eighth-note",
+                label: qsTr("Dotted Eighth")
+            },
+            [Metronome.Duplet]: {
+                iconName: "duplet",
+                label: qsTr("Duplet")
+            },
+            [Metronome.Triplet]: {
+                iconName: "triplet",
+                label: qsTr("Triplet")
+            },
+            [Metronome.Quartuplet]: {
+                iconName: "quartuplet",
+                label: qsTr("Quartuplet")
+            },
+            [Metronome.Quintuplet]: {
+                iconName: "quintuplet",
+                label: qsTr("Quintuplet")
+            },
+            [Metronome.Sextuplet]: {
+                iconName: "sextuplet",
+                label: qsTr("Sextuplet")
             }
         })
+    readonly property int buttonWidth: 64
 
-    spacing: 16
+    implicitWidth: Math.min(contentWidth, 4 * buttonWidth + 3 * spacing)
+    implicitHeight: 92
 
-    Repeater {
-        model: root.metronome.availableNoteValues
+    orientation: ListView.Horizontal
+    spacing: 4
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
 
-        NoteValueButton {
-            required property int modelData
+    model: root.metronome.availableNoteValues
+    currentIndex: root.metronome.availableNoteValues.indexOf(root.metronome.noteValue)
+    highlightFollowsCurrentItem: false
+    highlightRangeMode: ListView.ApplyRange
+    preferredHighlightBegin: buttonWidth
+    preferredHighlightEnd: width - buttonWidth
 
-            iconName: root.noteValues[modelData].iconName
-            label: root.noteValues[modelData].label
-            highlighted: root.metronome.noteValue === modelData
+    delegate: NoteValueButton {
+        required property int modelData
 
-            onClicked: root.metronome.noteValue = modelData
-        }
+        iconName: root.noteValues[modelData].iconName
+        label: root.noteValues[modelData].label
+        highlighted: root.metronome.noteValue === modelData
+
+        onClicked: root.metronome.noteValue = modelData
     }
 
     component NoteValueButton: Column {
@@ -59,7 +94,7 @@ Row {
 
         signal clicked
 
-        width: 72
+        width: root.buttonWidth
         spacing: 5
 
         Button {

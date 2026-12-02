@@ -7,6 +7,8 @@ qt_add_qml_module(metronom_qml
     SOURCES
         Metronome.h
         Metronome.cpp
+        Rhythm.h
+        Rhythm.cpp
         PlaybackService.h
         PlaybackService.cpp
         LanguageManager.h
@@ -29,6 +31,9 @@ if(ANDROID)
     find_package(Qt6CorePrivate REQUIRED)
     target_link_libraries(metronom_qml PRIVATE Qt6::CorePrivate)
 endif()
+
+# main.cpp uses LanguageManager.
+target_include_directories(metronom_qml PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 target_link_libraries(metronom_qml
     PUBLIC

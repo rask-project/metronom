@@ -44,9 +44,14 @@ The metronome keeps playing in the background. Its notification shows the tempo,
 
 ## Features
 
-- BPM control with tempo markings (Largo → Prestissimo)
-- Note values: quarter, eighth, sixteenth and thirty-second
-- Accented downbeat in 4/4
+- BPM control from 20 to 300 with tempo markings (Grave → Prestissimo) and tap tempo
+- Time signatures over a half, quarter, eighth or sixteenth note
+- Grouping: odd meters in twos and threes (5/8 = 2+3 or 3+2, 7/8 = 2+2+3…), compound meters in dotted beats or in units (6/8 in 2 or in 6), any meter in fewer beats (3/4 in one)
+- Note values: half, dotted quarter, quarter, dotted eighth, eighth, sixteenth and thirty-second, plus duplets, triplets, quartuplets, quintuplets and sextuplets
+- Accent per beat (strong, normal or muted: tap the beat in the beat bar) and a subdivision pattern that mutes chosen subdivisions
+- Swing from straight to 3:1
+- Polyrhythm: 2 to 9 clicks spread evenly over the bar, with their own sound
+- Practice: a count-in bar and silent bars (play some bars, mute others)
 - Audio output device selection
 - Automatic BPM increment at a configurable interval
 - Screen-lock inhibition while running
@@ -66,7 +71,8 @@ A static library exposing the engine and platform services as `QML_ELEMENT`s:
 
 | Class | Responsibility |
 |---|---|
-| `Metronome` | Metronome engine: BPM, note value, beat scheduling, audio output |
+| `Metronome` | Metronome engine: BPM, time signature, grouping, note value, accents, practice options, audio output |
+| `rhythm` (`Rhythm.h`) | One bar as the audio thread plays it — beats of ticks with their levels, swing and polyrhythm — and the lock-free triple buffer that hands it over |
 | `PlaybackService` | Android foreground service: keeps playing in the background, notification with Stop/Resume |
 | `LanguageManager` | Language selection (applied on restart) |
 | `AppInfo` | Qt versions, website and help links, native menu bar (macOS) |
@@ -89,7 +95,8 @@ What is not specific to a metronome comes from [Rask](https://github.com/rask-pr
 `Metronome` renders audio through a `QAudioSink` (44.1 kHz, stereo; sample format — 16-bit int or 32-bit float — negotiated with the device):
 
 - **Sample-accurate scheduling** — ticks are scheduled against a sample counter, not wall-clock timers, so there is no drift between the audio clock and the beat grid.
-- **Pre-rendered clicks** — the strong (downbeat) and weak clicks are rendered once as exponentially decaying sine bursts and mixed into the output buffer; the hot path performs zero allocations.
+- **Bars built on the GUI thread** — every setting change rebuilds the bar (`rhythm::Pattern`, fixed-size arrays) and publishes it through a triple buffer; the audio thread takes the newest one at each beat, so it never waits, locks or allocates.
+- **Pre-rendered clicks** — accent, beat, subdivision and polyrhythm clicks are rendered once as exponentially decaying sine bursts and mixed into the output buffer.
 - **Device switching** — the unplayed tail of the current buffer is carried over when the output device changes.
 
 #### Screen-lock inhibition
