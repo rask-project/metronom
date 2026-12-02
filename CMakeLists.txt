@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.21.1)
 set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "macOS target architecture")
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4" CACHE STRING "Minimum supported macOS version")
 
-project(Metronom VERSION 3.3.1 LANGUAGES CXX)
+project(Metronom VERSION 3.3.2 LANGUAGES CXX)
 
 if(NOT APPLE AND NOT ANDROID)
     message(FATAL_ERROR "Metronom builds on macOS and Android")
