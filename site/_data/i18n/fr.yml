@@ -21,6 +21,12 @@ notes:
   eighth: "croche"
   sixteenth: "double-croche"
   thirtysecond: "triple-croche"
+  de: "croche pointée"
+  duplet: "duolet"
+  triplet: "triolet"
+  quartuplet: "quartolet"
+  quintuplet: "quintolet"
+  sextuplet: "sextolet"
 labels:
   half: "Blanche"
   dq: "Noire pointée"
@@ -28,8 +34,15 @@ labels:
   eighth: "Croche"
   sixteenth: "Double-croche"
   thirtysecond: "Triple-croche"
+  de: "Croche pointée"
+  duplet: "Duolet"
+  triplet: "Triolet"
+  quartuplet: "Quartolet"
+  quintuplet: "Quintolet"
+  sextuplet: "Sextolet"
 
 markings:
+  - ["Grave", "20 · très lent, solennel"]
   - ["Largo", "40 · très lent, large"]
   - ["Larghetto", "60 · assez large"]
   - ["Adagio", "66 · lent, à l’aise"]
@@ -49,14 +62,16 @@ js:
   beats: ["temps", "temps"]
   clicks: ["clic", "clics"]
   result: "<strong>{sig}</strong> compte {beats} par mesure, et chaque temps vaut une <strong>{beat}</strong>{compound}. {label} : <strong>{perBeat} par temps</strong>, {clicks} par mesure. À {bpm} BPM, cela fait {perMinute} clics par minute ({perSecond} par seconde)."
+  result_grouped: "<strong>{sig}</strong> se groupe en <strong>{groups}</strong> : {beats} par mesure, chacun de deux ou trois unités, et le BPM compte l’unité, la <strong>{unit}</strong>. {label} : {clicks} par mesure. À {bpm} BPM, cela fait {perMinute} clics par minute ({perSecond} par seconde)."
   compound: " (trois croches)"
+  compound16: " (trois doubles-croches)"
   bar_label: "{sig} en {note} : {beats} groupes de {perBeat} cases"
   no_audio: "Ce navigateur ne peut pas jouer de son."
 
 home:
   badge: "Les mesures, c’est nouveau ? Lisez le mode d’emploi"
   title: "Gardez le tempo. Sentez chaque temps."
-  lead: "Metronom est un métronome libre et open source pour macOS et Android : des clics précis à l’échantillon près, des mesures de 1/2 à 12/8 et des subdivisions qui partagent chaque temps comme vous le comptez."
+  lead: "Metronom est un métronome libre et open source pour macOS et Android : des clics précis à l’échantillon près, des mesures de 1/2 à 12/16, des mesures asymétriques, des n-olets, du swing et des polyrythmes."
   download: "Télécharger"
   guide: "Mode d’emploi"
   note: "Libre et open source · macOS 14.4+ · Android"
@@ -69,12 +84,13 @@ home:
   grid_lead: "Choisissez un tempo, une mesure et une division rythmique, puis lancez la lecture. Le reste ne vous gêne pas."
   cards:
     timing: ["Précision à l’échantillon", "Les clics sont placés sur l’horloge audio, pas sur un minuteur : le temps ne dérive jamais, ni après une minute, ni après une heure."]
-    tempo: ["Tempo de 40 à 300 BPM", "Tournez la roue des BPM, avancez d’un BPM à la fois ou sautez entre les indications classiques, de Largo à Prestissimo."]
-    meter: ["Mesures", "De 1 à 12 temps sur une blanche, une noire ou une croche. 6/8, 9/8 et 12/8 se comptent en noires pointées, comme les musiciens les ressentent."]
-    notes: ["Des subdivisions qui suivent le temps", "Croches, doubles ou triples-croches divisent chaque temps, et seules les figures qui conviennent à la mesure sont proposées."]
-    sound: ["Trois clics", "Un accent sur le premier temps de la mesure, un clic moyen sur les autres temps et un clic doux sur les subdivisions."]
+    tempo: ["Tempo de 20 à 300 BPM", "Faites tourner la roue des BPM, tapez le tempo ou sautez entre les indications classiques, de Grave à Prestissimo."]
+    meter: ["Mesures", "De 1 à 12 temps sur une blanche, une noire, une croche ou une double-croche. Le 6/8 se sent en noires pointées et le 7/8 en 2+2+3 — et vous pouvez choisir un autre groupement."]
+    notes: ["Subdivisions et n-olets", "Des croches aux triples-croches, triolets, quintolets et sextolets, ou duolets en 6/8. Seul ce qui tient dans le temps est proposé."]
+    sound: ["Les accents que vous voulez", "Fort, normal ou muet sur chaque temps, un clic doux sur les subdivisions et un clic à part pour les polyrythmes."]
     bar: ["Voir la mesure", "La barre des temps montre un groupe par temps avec une case par note, et le pendule oscille une fois par temps."]
-    rise: ["Accélérer en travaillant", "L’augmentation automatique passe à l’indication de tempo suivante toutes les 30 secondes à 10 minutes : le passage accélère pendant que vous jouez."]
+    rhythm: ["Swing et polyrythmes", "Faites swinguer les subdivisions, du binaire jusqu’à 3:1, coupez celles que vous voulez et jouez 3 contre 2 — ou jusqu’à 9 clics contre la mesure."]
+    rise: ["Outils de travail", "Une mesure de décompte, des mesures muettes qui testent votre horloge interne, le tempo tapé et l’incrément automatique pour monter un passage en vitesse."]
     native: ["Natif sur chaque plateforme", "Une fenêtre translucide et floutée avec des contrôles natifs sur macOS ; Material sur Android. Thèmes clair et sombre partout."]
     keyboard: ["Les mains sur l’instrument", "<kbd>Espace</kbd> lance et arrête, <kbd>↑</kbd> <kbd>↓</kbd> changent le BPM, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd> sautent d’une indication."]
   notes_eyebrow: "Division rythmique"
@@ -83,21 +99,22 @@ home:
   notes_list:
     - "<strong>Le temps reste le temps :</strong> le BPM et le pendule continuent de compter les temps pendant que les clics remplissent l’intervalle."
     - "<strong>Changez en jouant :</strong> la nouvelle division commence au temps suivant, le compte n’est jamais rompu."
+    - "<strong>N-olets :</strong> triolets, quintolets et sextolets dans un temps simple ; duolets et quartolets dans un temps pointé."
   notes_link: "Le lien entre la division rythmique et la mesure →"
   notes_alt: "Jouant du 4/4 à 120 BPM en passant de la noire à la croche, à la double et à la triple-croche ; la barre divise chaque temps en 2, 4 et 8 cases"
   meter_eyebrow: "Mesures"
   meter_title: "De la valse au blues en 12/8."
-  meter_text: "Touchez la mesure à côté de la lecture et tournez les roues : de 1 à 12 temps sur une blanche, une noire ou une croche."
+  meter_text: "Touchez la mesure à côté de lecture et tournez les roues : de 1 à 12 temps sur une blanche, une noire, une croche ou une double-croche."
   meter_list:
-    - "<strong>Les mesures composées</strong> — 6/8, 9/8 et 12/8 — se comptent en noires pointées, chacune partagée en trois croches."
-    - "<strong>Le premier temps est accentué</strong> : vous savez toujours où commence la mesure."
+    - "<strong>Les mesures composées</strong> — 6/8, 9/8 et 12/8 — se comptent en noires pointées, et <strong>les mesures asymétriques</strong> comme 5/8 et 7/8 en groupes de deux et de trois."
+    - "<strong>N’importe quel temps peut être accentué :</strong> touchez-le dans la barre des temps pour le rendre fort, normal ou muet."
   meter_link: "Lire une mesure →"
   meter_alt: "Changer de mesure en jouant : de 4/4 à 3/4, puis à 6/8, où les figures deviennent noire pointée, croche et double-croche"
   tempo_eyebrow: "Tempo"
   tempo_title: "Le tempo voulu, d’un geste."
   tempo_text: "Faites glisser ou défiler la roue des BPM pour un réglage fin. Les doubles flèches sautent à l’indication de tempo précédente ou suivante, et son nom suit le BPM."
   tempo_list:
-    - "<strong>De 40 à 300 BPM</strong>, de Largo à Prestissimo."
+    - "<strong>De 20 à 300 BPM</strong>, de Grave à Prestissimo — ou tapez le tempo."
     - "<strong>Au clavier :</strong> <kbd>↑</kbd> <kbd>↓</kbd> un BPM, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd> une indication."
   tempo_link: "Le tempo et ses indications →"
   tempo_alt: "Tourner la roue des BPM, sauter à Vivace et Presto avec les doubles flèches, puis revenir à Allegro"
@@ -121,8 +138,10 @@ features:
     meter: "Mesure"
     notes: "Division rythmique"
     bar: "Barre des temps et pendule"
+    rhythm: "Rythme"
     sound: "Son"
     timing: "Précision"
+    practice: "Travail"
     rise: "Augmentation automatique"
     keyboard: "Clavier"
     appearance: "Apparence"
@@ -130,41 +149,58 @@ features:
     platforms: "Plateformes"
     android: "Android"
     updates: "Mises à jour"
-  tempo_text: "La roue des BPM règle le tempo de <strong>40 à 300 battements par minute</strong>. Sous le BPM, le nom de l’indication de tempo suit le nombre."
+  tempo_text: "La roue des BPM règle le tempo de <strong>20 à 300 battements par minute</strong>. Sous les BPM, le nom de l’indication de tempo suit le nombre."
   tempo_rows:
     - ["Faire glisser ou défiler la roue", "Réglage fin, un BPM par ligne"]
     - ["%up% Double flèche gauche", "L’indication de tempo précédente (plus lente)"]
     - ["%down% Double flèche droite", "L’indication de tempo suivante (plus rapide)"]
-  tempo_markings: "Les indications sont Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 et Prestissimo 208."
+    - ["%tap% Taper le tempo", "Le tempo que vous tapez : la moyenne de vos derniers appuis"]
+  tempo_markings: "Les indications sont Grave 20, Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 et Prestissimo 208."
   tempo_alt: "Tourner la roue des BPM puis sauter entre les indications de tempo avec les doubles flèches"
-  meter_text: "La mesure est le bouton à côté de la lecture. Il ouvre deux roues : les <strong>temps par mesure</strong> (1 à 12) et la <strong>figure qui vaut un temps</strong> (2 = blanche, 4 = noire, 8 = croche)."
+  meter_text: "La mesure est le bouton à côté de lecture. Il ouvre deux roues : les <strong>temps par mesure</strong> (1 à 12) et la <strong>note qui vaut un temps</strong> (2 = blanche, 4 = noire, 8 = croche, 16 = double-croche)."
   meter_list:
-    - "<strong>Les mesures composées</strong> — 6/8, 9/8 et 12/8 — se comptent en noires pointées, chacune partagée en trois croches : 2, 3 et 4 temps par mesure. Le BPM compte la noire pointée."
+    - "<strong>Groupement :</strong> 6/8, 9/8 et 12/8 se comptent en noires pointées (2, 3 et 4 temps par mesure, le BPM comptant la noire pointée), et 5/8, 7/8 ou 11/8 en groupes de deux et de trois (7/8 = 2+2+3). La fenêtre Rythme choisit un autre groupement : 5/8 en 3+2, 6/8 à six, 3/4 à un."
     - "<strong>Les changements faits en jouant</strong> commencent au temps suivant : le compte n’est jamais rompu."
   meter_alt_dark: "La fenêtre Mesure en thème sombre, réglée sur 4/4"
   meter_alt_light: "La fenêtre Mesure en thème clair, réglée sur 4/4"
   notes_text: "La rangée de notes en haut choisit comment chaque temps est divisé. Seules les figures qui conviennent au temps de la mesure actuelle sont affichées :"
   notes_rows:
-    - ["x/2 (temps à la blanche)", "Blanche, noire, croche, double-croche"]
-    - ["x/4 (temps à la noire)", "Noire, croche, double-croche, triple-croche"]
-    - ["x/8 (temps à la croche)", "Croche, double-croche, triple-croche"]
-    - ["6/8, 9/8, 12/8 (noire pointée)", "Noire pointée, croche, double-croche"]
-  notes_after: "Si la figure choisie ne convient pas à la nouvelle mesure, l’app prend la plus longue qui convient. Les icônes ont des têtes de note pleines, comme en notation standard."
+    - ["x/2 (temps à la blanche)", "Blanche, noire, croche, double-croche ; triolets, quintolets, sextolets"]
+    - ["x/4 (temps à la noire)", "Noire, croche, double-croche, triple-croche ; triolets, quintolets, sextolets"]
+    - ["x/8, x/16 (temps à la croche ou à la double-croche)", "Cette note et les plus courtes ; triolets, quintolets, sextolets"]
+    - ["6/8, 9/8, 12/8 (noire pointée)", "Noire pointée, croche, double-croche, triple-croche ; duolets, quartolets"]
+    - ["6/16, 9/16, 12/16 (croche pointée)", "Croche pointée, double-croche, triple-croche ; duolets, quartolets"]
+    - ["5/8, 7/8… (par deux et par trois)", "Croche, double-croche, triple-croche — toutes les croches divisées pareil"]
+  notes_after: "Si la valeur que vous aviez ne tient pas dans la nouvelle mesure, l’app choisit celle qui tient avec le moins de notes par temps. Les icônes utilisent des têtes de note pleines, comme en notation standard, et celle d’un n-olet montre son nombre."
   notes_alt: "Jouant du 6/8 : de la noire pointée à la croche (3 par temps) et à la double-croche (6 par temps)"
-  bar_text: "À côté de la mesure, la <strong>barre des temps</strong> dessine toute la mesure : un groupe par temps, une case par note de ce temps. Le premier temps a sa propre couleur, et la note jouée s’allume."
+  bar_text: "À côté de la mesure, la <strong>barre des temps</strong> dessine toute la mesure : un groupe par temps, aussi large que dure le temps, une case par note de ce temps. Les temps forts ont leur propre couleur, les temps et subdivisions muets s’estompent, et la note jouée s’allume. <strong>Touchez un temps</strong> pour le rendre fort, normal ou muet."
   bar_label: "Une mesure à 4/4 en croches : quatre groupes de deux cases, le premier mis en valeur"
   bar_pendulum: "Le <strong>pendule</strong> oscille une fois par temps — pas à chaque clic — pour que l’œil suive la pulsation pendant que l’oreille entend les subdivisions."
   bar_alt: "La barre des temps divisant chaque temps en 2, 4 et 8 cases à mesure que la division change"
-  sound_text: "Trois clics vous disent où vous en êtes dans la mesure sans regarder :"
+  rhythm_text: "Le bouton %rhythm% à côté de la mesure ouvre la fenêtre <strong>Rythme</strong> :"
+  rhythm_rows:
+    - ["Groupement", "Comment les notes de la mesure se regroupent en temps : 5/8 en 2+3 ou 3+2, 7/8 en 2+2+3, 2+3+2 ou 3+2+2, 6/8 à deux ou à six, 3/4 à un. Avec des groupes inégaux, le BPM compte la croche (ou la double-croche)."]
+    - ["Subdivisions", "Active ou coupe chaque subdivision du temps : gardez seulement le contretemps, ou jouez un galop"]
+    - ["Swing", "Du binaire (50 %) à 75 % : 60 % donne 3:2, environ 67 % le swing en triolet du jazz (2:1)"]
+    - ["Polyrythmie", "2 à 9 clics répartis également sur la mesure, avec un clic grave à eux : 3 en 2/4 donne 3 contre 2"]
+  rhythm_after: "La fenêtre Rythme est enregistrée avec le tempo et la mesure, et ce qui change pendant la lecture commence au temps suivant."
+  sound_text: "Quatre clics vous disent où vous en êtes dans la mesure sans regarder :"
   sound_rows:
-    - ["Accent", "Le premier temps de la mesure — le clic le plus aigu et le plus fort"]
+    - ["Accent", "Un temps fort — le premier de la mesure, sauf si vous en choisissez d’autres ; le clic le plus aigu et le plus fort"]
     - ["Temps", "Les autres temps"]
     - ["Subdivision", "Les notes entre les temps — un clic doux"]
+    - ["Polyrythmie", "Les clics d’un polyrythme — un clic plus grave, boisé"]
   sound_output: "Choisissez la <strong>sortie audio</strong> dans les Paramètres : haut-parleurs, casque ou interface audio. Changer de périphérique en jouant continue sans trou dans le compte."
   timing_text: "Metronom n’utilise pas de minuteur pour cliquer. Chaque clic est placé sur un échantillon exact du flux audio, compté sur l’horloge de la carte son elle-même : aucune dérive entre le temps et ce que vous entendez, à tout tempo et sur toute durée."
   timing_list:
     - "Les clics sont générés une fois puis mixés ; le chemin audio n’alloue pas de mémoire et ne prend aucun verrou."
     - "Pendant que le métronome joue, <strong>l’écran reste allumé</strong> sur macOS et Android."
+  practice_text: "Des outils pour travailler votre mise en place, dans la fenêtre %rhythm% Rythme et à côté :"
+  practice_rows:
+    - ["Mesure de décompte", "Avant la première mesure, une mesure de temps seuls, marquée « Décompte » sous la barre des temps"]
+    - ["Mesures muettes", "Joue certaines mesures et en coupe d’autres (3 et 1, par exemple). La barre des temps continue dans le silence, pour vérifier où vous en êtes quand le clic revient"]
+    - ["%tap% Taper le tempo", "Touchez le bouton en mesure : les BPM suivent la moyenne de vos quatre derniers appuis, et une pause de trois secondes recommence"]
+    - ["Incrément automatique", "Dans les Réglages : l’indication de tempo suivante à chaque intervalle (plus bas)"]
   rise_text: "Pour amener un passage à tempo : activez l’<strong>Augmentation automatique du BPM</strong> dans les Paramètres et choisissez un intervalle. Pendant que le métronome joue, chaque intervalle porte le tempo à l’<strong>indication suivante</strong> — par exemple Moderato 108 → Allegro 120 → Vivace 168 — jusqu’à Prestissimo."
   rise_rows:
     - ["Intervalle", "30 secondes, 1, 2, 5 ou 10 minutes"]
@@ -181,7 +217,7 @@ features:
   appearance_alt_light: "La fenêtre principale en thème clair, jouant du 4/4 en croches"
   settings_rows:
     - ["Mode sombre", "Thème clair ou sombre"]
-    - ["Enregistrer le BPM, la mesure et la division rythmique", "Les restaure au prochain lancement (activé par défaut)"]
+    - ["Enregistrer le tempo et le rythme", "Restaure le tempo, la mesure, la valeur de note et la fenêtre Rythme au prochain lancement (activé par défaut)"]
     - ["Augmentation automatique du BPM", "Indication de tempo suivante à chaque intervalle"]
     - ["Langue", "English, Português (Brasil), Español, Français, Italiano ; appliquée au prochain lancement"]
     - ["Sortie", "Le périphérique audio sur lequel jouer"]
@@ -213,13 +249,14 @@ guide:
   quick_after: "Tout peut changer pendant la lecture : un nouveau tempo, une nouvelle mesure ou division commence au temps suivant, le compte n’est jamais rompu."
   quick_alt: "La fenêtre principale : les figures en haut, la roue des BPM avec l’indication de tempo, le métronome et, en bas, la lecture, la mesure et la barre des temps"
   tempo_title: "1. Tempo (BPM)"
-  tempo_text: "Le tempo est la vitesse du <strong>temps</strong> (la pulsation), en <strong>battements par minute</strong>. À 60 BPM, il y a un temps par seconde ; à 120 BPM, deux. Metronom va de 40 à 300 BPM."
+  tempo_text: "Le tempo est la vitesse du <strong>temps</strong> (la pulsation), en <strong>battements par minute</strong>. À 60 BPM il y a un temps par seconde ; à 120 BPM, deux. Metronom va de 20 à 300 BPM."
   tempo_callout: "<strong>Le BPM compte toujours des temps, pas des clics.</strong> La figure qui fait le temps dépend de la mesure (une noire en 4/4, une noire pointée en 6/8, voir plus bas). Choisir des croches ou des doubles-croches ajoute des clics <em>entre</em> les temps ; le tempo ne change pas."
   tempo_change_title: "Changer le tempo"
   tempo_change:
     - "<strong>La roue :</strong> faites-la glisser ou défiler, un BPM par ligne."
     - "<strong>Les doubles flèches</strong> de chaque côté sautent à l’indication de tempo précédente (gauche) ou suivante (droite)."
     - "<strong>Le clavier :</strong> <kbd>↑</kbd> <kbd>↓</kbd> changent d’un BPM, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd> d’une indication."
+    - "<strong>Taper le tempo :</strong> touchez %tap% quelques fois en mesure avec la musique, et les BPM suivent vos appuis."
   markings_title: "Indications de tempo"
   markings_text: "Le mot sous « BPM » est l’indication de tempo classique, en italien, pour la vitesse actuelle. Chacune commence au BPM ci-dessous et dure jusqu’à la suivante :"
   tempo_alt: "Tourner la roue des BPM, sauter à Vivace et Presto avec la double flèche droite et revenir avec la gauche"
@@ -227,29 +264,32 @@ guide:
   meter_text: "La musique groupe les temps en <strong>mesures</strong>. Le chiffrage de la mesure dit comment, avec deux nombres :"
   meter_list:
     - "<strong>Le nombre du haut</strong> est le nombre de temps dans une mesure — de 1 à 12 dans l’app."
-    - "<strong>Le nombre du bas</strong> est la figure qui vaut un temps : <strong>2</strong> = %half%, <strong>4</strong> = %quarter%, <strong>8</strong> = %eighth%."
+    - "<strong>Le chiffre du bas</strong> est la note qui vaut un temps : <strong>2</strong> = une %half%, <strong>4</strong> = une %quarter%, <strong>8</strong> = une %eighth%, <strong>16</strong> = une %sixteenth%."
   meter_after: "Ainsi, <strong>3/4</strong> fait trois temps à la noire par mesure (une valse : <em>UN</em>-deux-trois), et <strong>2/2</strong> (« alla breve ») deux temps à la blanche. Le premier temps de chaque mesure reçoit le clic d’<strong>accent</strong> : vous entendez toujours où commence la mesure."
-  compound_title: "Mesures composées : 6/8, 9/8 et 12/8"
-  compound_text: "Quand le nombre du bas est 8 et celui du haut 6, 9 ou 12, les croches se ressentent par <strong>groupes de trois</strong>. Chaque groupe est un temps, de la durée d’une %dq% — c’est ainsi que les musiciens comptent une gigue ou un blues en 12/8. Metronom les compte de la même façon :"
+  compound_title: "Groupement : mesures composées et asymétriques"
+  compound_text: "Quand le chiffre du bas est 8 ou 16, les notes se sentent en <strong>groupes</strong>. 6, 9 et 12 se divisent en <strong>groupes de trois</strong> : chaque groupe est un temps, d’une %dq% en 6/8 — c’est ainsi que les musiciens comptent une gigue ou un blues en 12/8. 5, 7 et 11 se divisent en <strong>groupes de deux et de trois</strong>. Metronom les compte de la même façon :"
   compound_head: ["Mesure", "Temps par mesure", "Un temps vaut", "Compté"]
   compound_rows:
-    - ["2/4, 3/4, 4/4, 5/4…", "le nombre du haut", "%quarter%", "1 2 3 4"]
-    - ["2/2, 3/2…", "le nombre du haut", "%half%", "1 2"]
-    - ["3/8, 5/8, 7/8…", "le nombre du haut", "%eighth%", "1 2 3"]
+    - ["2/4, 3/4, 4/4, 5/4…", "le chiffre du haut", "%quarter%", "1 2 3 4"]
+    - ["2/2, 3/2…", "le chiffre du haut", "%half%", "1 2"]
+    - ["2/8, 3/8, 4/8…", "le chiffre du haut", "%eighth%", "1 2 3"]
     - ["6/8", "2", "%dq%", "<em>1</em>-et-a <em>2</em>-et-a"]
-    - ["9/8", "3", "%dq%", "3 groupes de 3 croches"]
-    - ["12/8", "4", "%dq%", "4 groupes de 3 croches"]
-  compound_after: "En 6/8, 9/8 et 12/8, le <strong>BPM compte la noire pointée</strong>. 6/8 à 60 BPM fait deux temps par seconde, chacun avec trois croches à l’intérieur. 3/8 se compte en trois temps à la croche."
+    - ["9/8, 12/8", "3, 4", "%dq%", "groupes de 3 croches"]
+    - ["6/16, 9/16, 12/16", "2, 3, 4", "%de%", "groupes de 3 doubles-croches"]
+    - ["5/8", "2 (2+3)", "2 ou 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2-3"]
+    - ["7/8", "3 (2+2+3)", "2 ou 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2 <em>3</em>-2-3"]
+  compound_after: "En 6/8, 9/8 et 12/8 le <strong>BPM compte la noire pointée</strong> : un 6/8 à 60 BPM fait deux temps par seconde, chacun avec trois croches à l’intérieur. Quand les groupes sont inégaux, comme en 5/8 et 7/8, le <strong>BPM compte la croche</strong> et chaque temps en dure deux ou trois. La fenêtre <strong>Rythme</strong> choisit un autre groupement — 5/8 en 3+2, 7/8 en 3+2+2, 6/8 en six croches ou 3/4 à un."
   meter_alt: "Changer de mesure en jouant : 4/4, puis 3/4 avec trois groupes, puis 6/8 avec deux temps à la noire pointée"
   notes_title: "3. Division rythmique : diviser le temps"
   notes_text: "La division rythmique est le nombre de clics que vous entendez <strong>dans chaque temps</strong>. C’est là que la mesure et les figures se rencontrent : une figure n’est proposée que si un nombre entier d’entre elles tient dans un temps."
   notes_rule: "<strong>Notes par temps = la durée du temps ÷ la durée de la figure.</strong>"
   notes_rule_text: "Une %quarter% vaut 2 croches, 4 doubles-croches ou 8 triples-croches. Une %half% vaut 2 noires, 4 croches ou 8 doubles-croches. Une %dq% vaut 3 croches ou 6 doubles-croches — mais pas un nombre entier de noires, c’est pourquoi la noire n’est pas proposée en 6/8."
-  notes_table_intro: "Cela donne ces choix pour chaque type de temps (jusqu’à 8 notes par temps) :"
+  notes_tuplets: "Les <strong>n-olets</strong> divisent le temps lui-même : dans un temps simple le %triplet% joue 3 notes, le %quintuplet% 5 et le %sextuplet% 6 ; dans un temps pointé le %duplet% en joue 2 et le %quartuplet% 4."
+  notes_table_intro: "Cela donne ces choix pour chaque sorte de temps (jusqu’à 12 notes par temps) :"
   notes_head: ["Temps (mesure)", "Figures proposées — notes par temps"]
-  notes_fallback: "Quand vous changez de mesure et que votre figure ne convient plus, l’app passe à la figure la plus longue qui convient."
+  notes_fallback: "Quand vous changez de mesure et que votre valeur ne tient plus, l’app passe à celle qui tient avec le moins de notes par temps. En 5/8, 7/8 et dans les autres groupements inégaux, toutes les croches sont divisées pareil : croches, doubles-croches ou triples-croches."
   bar_title: "Lire la barre des temps"
-  bar_text: "La barre des temps, en bas de la fenêtre, dessine la mesure exactement ainsi : <strong>un groupe par temps, une case par note</strong>. La grande case au début de chaque groupe est le temps lui-même ; les petites sont les subdivisions. Pendant la lecture, la note jouée s’allume."
+  bar_text: "La barre des temps, en bas de la fenêtre, dessine la mesure exactement ainsi : <strong>un groupe par temps, une case par note</strong>. La case la plus grande au début de chaque groupe est le temps lui-même ; les plus petites sont les subdivisions. Pendant la lecture, la note en cours s’allume. Chaque temps est aussi large qu’il dure, et toucher un temps change son accent."
   legend: ["Accent — premier temps de la mesure", "Clic du temps", "Subdivision — clic doux"]
   example: "%beats% temps × %n% = %total% clics par mesure"
   example_label: "%sig% en %note% : %beats% groupes de %n% cases"
@@ -268,7 +308,15 @@ guide:
     - "<strong>6/8 marqué ♪ = 180 :</strong> une noire pointée vaut 3 croches, réglez donc <strong>180 ÷ 3 = 60</strong> BPM et choisissez %eighth% pour entendre chaque croche."
     - "<strong>2/2 marqué ♩ = 160 :</strong> une blanche vaut 2 noires, réglez donc <strong>160 ÷ 2 = 80</strong> BPM et choisissez %quarter%."
     - "<strong>4/4 marqué ♪ = 140 :</strong> réglez <strong>70</strong> BPM avec %eighth% — ou 140 avec %quarter% si vous préférez sentir les croches comme des temps."
-  practice_title: "4. Travailler jusqu’au tempo"
+  rhythm_title: "4. Rythme : accents, swing et polyrythmes"
+  rhythm_text: "La barre des temps et la fenêtre %rhythm% <strong>Rythme</strong> façonnent le son de la mesure :"
+  rhythm_list:
+    - "<strong>Accents :</strong> touchez un temps dans la barre des temps pour le rendre fort, normal ou muet. Accentuez 2 et 4 en 4/4 pour un backbeat, ou coupez tous les temps sauf le premier pour jouer avec moins d’aide."
+    - "<strong>Subdivisions :</strong> activez ou coupez des subdivisions une à une. En 4/4 en %sixteenth%, garder la 1re et la 4e joue un galop ; ne garder que la 3e joue le contretemps."
+    - "<strong>Swing :</strong> rend inégale chaque paire de subdivisions. 50 % est binaire, 60 % donne 3:2, environ 67 % le swing en triolet du jazz (2:1) et 75 % une croche pointée et une double-croche (3:1)."
+    - "<strong>Polyrythmie :</strong> 2 à 9 clics répartis également sur la mesure, avec leur propre son. 3 en 2/4 donne 3 contre 2 ; 3 en 4/4, 3 contre 4."
+  rhythm_after: "Le swing demande des paires de subdivisions, comme des croches ou des doubles-croches : il est donc coupé pour les n-olets."
+  practice_title: "5. Travailler jusqu’au tempo"
   practice_text: "Commencez un passage difficile à un tempo que vous jouez proprement, puis laissez le métronome vous pousser :"
   practice_steps:
     - "Ouvrez les <strong>Paramètres</strong> %gear% et activez l’<strong>Augmentation automatique du BPM</strong>."
@@ -276,8 +324,13 @@ guide:
     - "Jouez. À chaque intervalle, le tempo passe à l’<strong>indication suivante</strong> — Andante 76 → Moderato 108 → Allegro 120… — jusqu’à Prestissimo. Le décompte n’avance que pendant la lecture."
   practice_after: "Pour monter plus doucement, laissez l’augmentation automatique désactivée et appuyez sur <kbd>↑</kbd> quelques BPM à la fois entre les répétitions."
   practice_alt: "Activer l’augmentation automatique dans les Paramètres affiche le curseur d’intervalle, réglé sur une minute"
-  remember_title: "5. La prochaine fois"
-  remember_text: "Avec <strong>Enregistrer le BPM, la mesure et la division rythmique</strong> activé (par défaut), l’app s’ouvre là où vous l’avez laissée. Désactivez-le dans les Paramètres pour toujours commencer à 120 BPM en 4/4."
+  practice_tools_title: "D’autres façons de travailler"
+  practice_tools:
+    - "<strong>Mesure de décompte :</strong> une mesure de temps avant que la musique commence, pour entrer au bon moment."
+    - "<strong>Mesures muettes :</strong> jouez certaines mesures et coupez-en d’autres — 3 et 1, par exemple. Si vous êtes en avance ou en retard quand le clic revient, votre horloge interne a dérivé."
+    - "<strong>Taper le tempo :</strong> touchez %tap% quelques fois avec un enregistrement pour trouver son tempo."
+  remember_title: "6. La prochaine fois"
+  remember_text: "Avec <strong>Enregistrer le tempo et le rythme</strong> activé (par défaut), l’app s’ouvre là où vous l’avez laissée : tempo, mesure, valeur de note et fenêtre Rythme. Désactivez-le dans les Réglages pour toujours commencer à 120 BPM en 4/4."
 
 download:
   eyebrow: "Télécharger"
@@ -317,10 +370,10 @@ privacy:
   eyebrow: "Confidentialité"
   title: "Politique de confidentialité"
   lead: "Metronom ne collecte aucune donnée personnelle. Rien de ce que vous faites dans l’app ne quitte votre appareil."
-  updated: "Dernière mise à jour : 20 novembre 2026"
+  updated: "Dernière mise à jour : 2 décembre 2026"
   sections:
     - ["Ce que l’app collecte", "Rien. Pas de compte, pas de statistiques d’usage, pas de publicité, pas de rapports de plantage ni de pistage d’aucune sorte. L’app Android ne demande même pas l’accès à internet."]
-    - ["Ce qui reste sur votre appareil", "Vos réglages — tempo, mesure, valeur de note, thème, langue et sortie audio — sont enregistrés sur l’appareil, uniquement pour les retrouver à la prochaine ouverture de l’app. Désinstaller l’app les supprime. Sur Android, ils sont exclus des sauvegardes de l’appareil."]
+    - ["Ce qui reste sur votre appareil", "Vos réglages — tempo, mesure, valeur de note, rythme, thème, langue et sortie audio — sont enregistrés sur l’appareil, uniquement pour les retrouver à la prochaine ouverture de l’app. Désinstaller l’app les supprime. Sur Android, ils sont exclus des sauvegardes de l’appareil."]
     - ["Autorisations Android", "<strong>Notifications :</strong> pour afficher la notification avec le tempo, la mesure et Arrêter/Reprendre pendant que le métronome joue.", "<strong>Service de premier plan (lecture multimédia) :</strong> pour que le métronome continue de jouer quand vous changez d’app ou éteignez l’écran. Il s’arrête quand vous arrêtez le métronome depuis la notification et la fermez, ou fermez l’app depuis les apps récentes."]
     - ["Liens et mises à jour", "Le bouton Aide ouvre ce site dans votre navigateur. Le site est hébergé sur GitHub Pages, et sa page Télécharger interroge l’API GitHub pour connaître la dernière version ; la <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">déclaration de confidentialité de GitHub</a> s’applique à ces requêtes.", "Sur macOS, une fois par jour, Metronom cherche une nouvelle version sur GitHub. Cette vérification n’envoie aucune donnée personnelle, seulement la requête que ferait n’importe quel navigateur pour télécharger un fichier."]
     - ["Enfants", "Metronom convient à tous les âges et ne collecte de données sur personne, enfants compris."]

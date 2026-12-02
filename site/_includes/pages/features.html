@@ -1,7 +1,7 @@
 {%- include i18n.html -%}
 {%- assign f = t.features -%}
 {%- comment -%} section id, menu key, icon, glyph (a site icon, else a note icon) {%- endcomment -%}
-{%- assign sections = "tempo:tempo:gauge:1,time-signature:meter:meter:1,note-values:notes:eighth-note:0,beat-bar:bar:bars:1,sound:sound:speaker:1,timing:timing:wave:1,auto-increment:rise:rise:1,keyboard:keyboard:keyboard:1,appearance:appearance:appearance:1,settings:settings:gear:1,android:android:sixteenth-note:0,platforms:platforms:devices:1,updates:updates:update:1" | split: "," -%}
+{%- assign sections = "tempo:tempo:gauge:1,time-signature:meter:meter:1,note-values:notes:eighth-note:0,beat-bar:bar:bars:1,rhythm:rhythm:rhythm:0,sound:sound:speaker:1,timing:timing:wave:1,practice:practice:tap:0,auto-increment:rise:rise:1,keyboard:keyboard:keyboard:1,appearance:appearance:appearance:1,settings:settings:gear:1,android:android:sixteenth-note:0,platforms:platforms:devices:1,updates:updates:update:1" | split: "," -%}
 <div class="page container">
   <header class="page-header">
     <p class="eyebrow">{{ f.eyebrow }}</p>
@@ -51,6 +51,13 @@
         {% include beatbar.html beats=4 notes=2 label=f.bar_label %}
         <p class="after-bar">{{ f.bar_pendulum }}</p>
         {% include shot.html name="subdivisions.gif" w=460 h=772 window=true alt=f.bar_alt %}
+        {%- when "rhythm" %}
+        <p>{% include tr.html s=f.rhythm_text %}</p>
+        {% include rows.html rows=f.rhythm_rows %}
+        <p>{{ f.rhythm_after }}</p>
+        {%- when "practice" %}
+        <p>{% include tr.html s=f.practice_text %}</p>
+        {% include rows.html rows=f.practice_rows %}
         {%- when "sound" %}
         <p>{{ f.sound_text }}</p>
         {% include rows.html rows=f.sound_rows %}

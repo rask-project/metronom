@@ -121,17 +121,23 @@
         });
     }
 
-    // The beat explorer: the same rules as Metronome.cpp. Lengths are in
-    // thirty-second notes, so a dotted quarter is a whole number.
+    // The beat explorer: the same rules as Metronome.cpp and Rhythm.cpp. Plain note lengths are in
+    // thirty-second notes, so dotted notes are whole numbers; tuplets split the beat itself.
     var NOTES = [
         { key: "half", icon: "half-note", length: 16 },
-        { key: "dq", icon: "dotted-quarter-note", length: 12 },
+        { key: "dq", icon: "dotted-quarter-note", length: 12, dotted: true },
         { key: "quarter", icon: "quarter-note", length: 8 },
+        { key: "de", icon: "dotted-eighth-note", length: 6, dotted: true },
         { key: "eighth", icon: "eighth-note", length: 4 },
         { key: "sixteenth", icon: "sixteenth-note", length: 2 },
-        { key: "thirtysecond", icon: "thirty-second-note", length: 1 }
+        { key: "thirtysecond", icon: "thirty-second-note", length: 1 },
+        { key: "duplet", icon: "duplet", count: 2, dottedBeat: true },
+        { key: "triplet", icon: "triplet", count: 3 },
+        { key: "quartuplet", icon: "quartuplet", count: 4, dottedBeat: true },
+        { key: "quintuplet", icon: "quintuplet", count: 5 },
+        { key: "sextuplet", icon: "sextuplet", count: 6 }
     ];
-    var MAX_SUBDIVISIONS = 8;
+    var MAX_SUBDIVISIONS = 12;
 
     // The app's three clicks (kAccentClick, kBeatClick, kSubdivisionClick).
     var CLICKS = [
@@ -142,21 +148,63 @@
     var LOOKAHEAD = 0.12;
     var SCHEDULE_MS = 25;
 
+    function repeat(count, value) {
+        var list = [];
+        for (var i = 0; i < count; i++) {
+            list.push(value);
+        }
+        return list;
+    }
+
+    // rhythm::defaultGrouping: compound meters in threes (6/8), the other odd ones in twos closed by a
+    // three (7/8 = 2+2+3), the rest in units.
+    function grouping(numerator, denominator) {
+        if (denominator < 8 || numerator <= 3 || (numerator % 3 !== 0 && numerator % 2 === 0)) {
+            return repeat(numerator, 1);
+        }
+        if (numerator % 3 === 0) {
+            return repeat(numerator / 3, 3);
+        }
+        return repeat((numerator - 3) / 2, 2).concat([3]);
+    }
+
+    // Equal groups are beats (the BPM counts them); unequal ones are units grouped in beats (the BPM counts units).
     function meter(numerator, denominator) {
-        var compound = denominator === 8 && numerator > 3 && numerator % 3 === 0;
+        var groups = grouping(numerator, denominator);
         return {
-            compound: compound,
-            beats: compound ? numerator / 3 : numerator,
-            beatLength: (32 / denominator) * (compound ? 3 : 1)
+            groups: groups,
+            uniform: groups.every(function (group) {
+                return group === groups[0];
+            }),
+            unit: 32 / denominator,
+            beats: groups.length
         };
     }
 
-    function notesPerBeat(beatLength, note) {
-        if (note.length > beatLength || beatLength % note.length !== 0) {
+    // Metronome::cycleFor: ticks per beat when the groups are equal, per unit otherwise; 0 when it does not fit.
+    function cycle(m, note) {
+        var group = m.groups[0];
+        if (note.count) {
+            return m.uniform && (group === 3) === Boolean(note.dottedBeat) ? note.count : 0;
+        }
+        var span = m.uniform ? m.unit * group : m.unit;
+        if (span % note.length !== 0) {
             return 0;
         }
-        var count = beatLength / note.length;
-        return count <= MAX_SUBDIVISIONS ? count : 0;
+        var ticks = span / note.length;
+        if (note.dotted && ticks !== 1) {
+            return 0;
+        }
+        var beatTicks = m.uniform ? ticks : ticks * Math.max.apply(null, m.groups);
+        return beatTicks <= MAX_SUBDIVISIONS ? ticks : 0;
+    }
+
+    function beatTicks(config, beat) {
+        return config.meter.uniform ? config.cycle : config.meter.groups[beat] * config.cycle;
+    }
+
+    function beatPulses(config, beat) {
+        return config.meter.uniform ? 1 : config.meter.groups[beat];
     }
 
     function plural(count, words) {
@@ -211,27 +259,35 @@
             numerator.appendChild(option);
         }
 
-        // The bar the controls describe now.
+        // The bar the controls describe now; note values from the fewest clicks per beat to the most.
         function current() {
             var m = meter(Number(numerator.value), Number(denominator.value));
             var available = NOTES.filter(function (note) {
-                return notesPerBeat(m.beatLength, note) > 0;
+                return cycle(m, note) > 0;
+            }).sort(function (a, b) {
+                return cycle(m, a) - cycle(m, b);
             });
             var note = available.find(function (candidate) {
                 return candidate.key === selected;
             }) || available[0];
             selected = note.key;
-            var perBeat = notesPerBeat(m.beatLength, note);
-            return {
+            var config = {
                 meter: m,
                 available: available,
                 note: note,
+                cycle: cycle(m, note),
                 signature: numerator.value + "/" + denominator.value,
                 beats: m.beats,
-                perBeat: perBeat,
-                bpm: Math.min(300, Math.max(40, Number(bpm.value) || 120)),
-                id: numerator.value + "/" + denominator.value + ":" + perBeat
+                bpm: Math.min(300, Math.max(20, Number(bpm.value) || 120))
             };
+            config.cells = m.groups.map(function (group, index) {
+                return beatTicks(config, index);
+            });
+            config.clicks = config.cells.reduce(function (sum, cells) {
+                return sum + cells;
+            }, 0);
+            config.id = config.signature + ":" + note.key;
+            return config;
         }
 
         function drawBar(config) {
@@ -240,12 +296,13 @@
                 sig: config.signature,
                 note: names[config.note.key] || config.note.key,
                 beats: config.beats,
-                perBeat: config.perBeat
+                perBeat: config.meter.uniform ? config.cycle : config.cells.join("+")
             }));
             for (var b = 0; b < config.beats; b++) {
                 var beat = document.createElement("span");
                 beat.className = "beat";
-                for (var s = 0; s < config.perBeat; s++) {
+                beat.style.flexGrow = beatPulses(config, b);
+                for (var s = 0; s < config.cells[b]; s++) {
                     var cell = document.createElement("i");
                     cell.className = "note";
                     beat.appendChild(cell);
@@ -258,10 +315,15 @@
 
         function render() {
             var config = current();
-            var beatNote = NOTES.find(function (note) {
-                return note.length === config.meter.beatLength;
+            var m = config.meter;
+            var unitNote = NOTES.find(function (note) {
+                return note.length === m.unit;
             });
-            var perMinute = config.bpm * config.perBeat;
+            var beatNote = NOTES.find(function (note) {
+                return note.length === m.unit * m.groups[0];
+            }) || unitNote;
+            // The BPM counts beats when the groups are equal, units otherwise: a cycle's clicks each time.
+            var perMinute = config.bpm * config.cycle;
 
             notesBox.textContent = "";
             config.available.forEach(function (note) {
@@ -272,8 +334,10 @@
                 glyph.className = "glyph";
                 glyph.style.setProperty("--glyph", "url('" + iconBase + note.icon + ".svg')");
                 button.appendChild(glyph);
-                var text = (labels[note.key] || note.key) + " · " +
-                    format(STRINGS.per_beat, { n: notesPerBeat(config.meter.beatLength, note) });
+                var text = labels[note.key] || note.key;
+                if (m.uniform) {
+                    text += " · " + format(STRINGS.per_beat, { n: cycle(m, note) });
+                }
                 button.appendChild(document.createTextNode(text));
                 button.addEventListener("click", function () {
                     selected = note.key;
@@ -282,14 +346,20 @@
                 notesBox.appendChild(button);
             });
 
-            result.innerHTML = format(STRINGS.result, {
+            var compound = "";
+            if (m.uniform && m.groups[0] === 3) {
+                compound = m.unit === 2 ? STRINGS.compound16 : STRINGS.compound;
+            }
+            result.innerHTML = format(m.uniform ? STRINGS.result : STRINGS.result_grouped, {
                 sig: config.signature,
+                groups: m.groups.join("+"),
+                unit: names[unitNote.key] || unitNote.key,
                 beats: plural(config.beats, STRINGS.beats),
                 beat: names[beatNote.key] || beatNote.key,
-                compound: config.meter.compound ? STRINGS.compound : "",
+                compound: compound,
                 label: labels[config.note.key] || config.note.key,
-                perBeat: config.perBeat,
-                clicks: plural(config.beats * config.perBeat, STRINGS.clicks),
+                perBeat: config.cycle,
+                clicks: plural(config.clicks, STRINGS.clicks),
                 bpm: config.bpm,
                 perMinute: perMinute.toLocaleString(locale),
                 perSecond: (perMinute / 60).toLocaleString(locale, { maximumFractionDigits: 1 })
@@ -318,9 +388,10 @@
                 source.start(player.next);
                 player.queue.push({ time: player.next, beat: player.beat, sub: player.sub, config: config });
 
-                player.next += 60 / config.bpm / config.perBeat;
+                var cells = beatTicks(config, player.beat);
+                player.next += 60 * beatPulses(config, player.beat) / config.bpm / cells;
                 player.sub += 1;
-                if (player.sub >= config.perBeat) {
+                if (player.sub >= cells) {
                     player.sub = 0;
                     player.beat = (player.beat + 1) % config.beats;
                 }

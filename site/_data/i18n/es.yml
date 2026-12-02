@@ -21,6 +21,12 @@ notes:
   eighth: "corchea"
   sixteenth: "semicorchea"
   thirtysecond: "fusa"
+  de: "corchea con puntillo"
+  duplet: "dosillo"
+  triplet: "tresillo"
+  quartuplet: "cuatrillo"
+  quintuplet: "quintillo"
+  sextuplet: "seisillo"
 labels:
   half: "Blanca"
   dq: "Negra con puntillo"
@@ -28,8 +34,15 @@ labels:
   eighth: "Corchea"
   sixteenth: "Semicorchea"
   thirtysecond: "Fusa"
+  de: "Corchea con puntillo"
+  duplet: "Dosillo"
+  triplet: "Tresillo"
+  quartuplet: "Cuatrillo"
+  quintuplet: "Quintillo"
+  sextuplet: "Seisillo"
 
 markings:
+  - ["Grave", "20 · muy lento, solemne"]
   - ["Largo", "40 · muy lento, amplio"]
   - ["Larghetto", "60 · algo amplio"]
   - ["Adagio", "66 · lento, tranquilo"]
@@ -49,14 +62,16 @@ js:
   beats: ["pulso", "pulsos"]
   clicks: ["clic", "clics"]
   result: "<strong>{sig}</strong> tiene {beats} por compás, y cada pulso vale una <strong>{beat}</strong>{compound}. {label}: <strong>{perBeat} por pulso</strong>, {clicks} por compás. A {bpm} BPM son {perMinute} clics por minuto ({perSecond} por segundo)."
+  result_grouped: "<strong>{sig}</strong> se agrupa en <strong>{groups}</strong>: {beats} por compás, cada uno de dos o tres {unit}s, y el BPM cuenta la <strong>{unit}</strong>. {label}: {clicks} por compás. A {bpm} BPM son {perMinute} clics por minuto ({perSecond} por segundo)."
   compound: " (tres corcheas)"
+  compound16: " (tres semicorcheas)"
   bar_label: "{sig} en {note}: {beats} grupos de {perBeat} celdas"
   no_audio: "Este navegador no puede reproducir sonido."
 
 home:
   badge: "¿Empiezas con los compases? Mira cómo usarlo"
   title: "Lleva el tempo. Siente cada pulso."
-  lead: "Metronom es un metrónomo libre y de código abierto para macOS y Android: clics con precisión de muestra, compases de 1/2 a 12/8 y subdivisiones que reparten cada pulso como tú lo cuentas."
+  lead: "Metronom es un metrónomo libre y de código abierto para macOS y Android: clics con precisión de muestra, compases de 1/2 a 12/16, compases irregulares, grupos irregulares, swing y polirritmia."
   download: "Descargar"
   guide: "Cómo usar"
   note: "Libre y de código abierto · macOS 14.4+ · Android"
@@ -69,12 +84,13 @@ home:
   grid_lead: "Elige un tempo, un compás y una división rítmica, y pulsa play. Lo demás no estorba."
   cards:
     timing: ["Precisión de muestra", "Los clics se programan con el reloj de audio, no con un temporizador, así que el pulso nunca se desvía: ni al minuto ni a la hora."]
-    tempo: ["Tempo de 40 a 300 BPM", "Gira la rueda de BPM, ajusta de uno en uno o salta entre las indicaciones clásicas, de Largo a Prestissimo."]
-    meter: ["Compases", "De 1 a 12 pulsos sobre blanca, negra o corchea. 6/8, 9/8 y 12/8 se cuentan en negras con puntillo, como los sienten los músicos."]
-    notes: ["Subdivisiones que siguen el pulso", "Corcheas, semicorcheas o fusas dividen cada pulso, y solo se ofrecen las figuras que encajan en el compás."]
-    sound: ["Tres clics", "Un acento en el primer pulso del compás, un clic medio en los demás pulsos y un clic suave en las subdivisiones."]
+    tempo: ["Tempo de 20 a 300 BPM", "Gira la rueda de BPM, marca el tempo con toques o salta entre las indicaciones clásicas, de Grave a Prestissimo."]
+    meter: ["Compases", "De 1 a 12 pulsos sobre blanca, negra, corchea o semicorchea. El 6/8 se siente en negras con puntillo y el 7/8 en 2+2+3, y puedes elegir otra agrupación."]
+    notes: ["Subdivisiones y grupos irregulares", "De corcheas a fusas, tresillos, quintillos y seisillos, o dosillos en 6/8. Solo se ofrece lo que cabe en el pulso."]
+    sound: ["Acentos a tu gusto", "Fuerte, normal o mudo en cada pulso, un clic suave en las subdivisiones y un clic propio para la polirritmia."]
     bar: ["Mira el compás", "La barra de pulsos muestra un grupo por pulso con una celda por nota, y el péndulo oscila una vez por pulso."]
-    rise: ["Acelera mientras estudias", "El aumento automático pasa a la siguiente indicación de tempo cada 30 segundos a 10 minutos, y el pasaje va más rápido mientras lo tocas."]
+    rhythm: ["Swing y polirritmia", "Haz swing con las subdivisiones, de rectas a 3:1, silencia las que elijas y toca 3 contra 2, o hasta 9 clics contra el compás."]
+    rise: ["Herramientas de estudio", "Compás de cuenta previa, compases mudos que ponen a prueba tu pulso interno, tempo por toques e incremento automático para llegar a la velocidad."]
     native: ["Nativo en cada plataforma", "Ventana translúcida y desenfocada con controles nativos en macOS; Material en Android. Temas claro y oscuro en todas."]
     keyboard: ["Manos en el instrumento", "<kbd>Espacio</kbd> reproduce y detiene, <kbd>↑</kbd> <kbd>↓</kbd> cambian el BPM, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd> saltan entre indicaciones."]
   notes_eyebrow: "División rítmica"
@@ -83,21 +99,22 @@ home:
   notes_list:
     - "<strong>El pulso sigue siendo el pulso:</strong> el BPM y el péndulo siguen contando pulsos mientras los clics rellenan el espacio entre ellos."
     - "<strong>Cámbiala mientras suena:</strong> la nueva división empieza en el siguiente pulso, así que la cuenta nunca se rompe."
+    - "<strong>Grupos irregulares:</strong> tresillos, quintillos y seisillos en un pulso simple; dosillos y cuatrillos en uno con puntillo."
   notes_link: "Cómo se relaciona la división rítmica con el compás →"
   notes_alt: "Tocando 4/4 a 120 BPM mientras se cambia de negra a corchea, semicorchea y fusa; la barra divide cada pulso en 2, 4 y 8 celdas"
   meter_eyebrow: "Compases"
   meter_title: "De un vals a un blues en 12/8."
-  meter_text: "Toca el compás junto al play y gira las ruedas: de 1 a 12 pulsos sobre blanca, negra o corchea."
+  meter_text: "Toca el compás junto al botón de reproducir y gira las ruedas: de 1 a 12 pulsos sobre blanca, negra, corchea o semicorchea."
   meter_list:
-    - "<strong>Los compases compuestos</strong> —6/8, 9/8 y 12/8— se cuentan en negras con puntillo, cada una con tres corcheas."
-    - "<strong>El primer pulso lleva acento</strong>, así siempre sabes dónde empieza el compás."
+    - "<strong>Los compases compuestos</strong> — 6/8, 9/8 y 12/8 — se cuentan en negras con puntillo, y <strong>los irregulares</strong> como 5/8 y 7/8 en grupos de dos y de tres."
+    - "<strong>Cualquier pulso se puede acentuar:</strong> tócalo en la barra de pulsos para que sea fuerte, normal o mudo."
   meter_link: "Cómo leer un compás →"
   meter_alt: "Cambiando el compás mientras suena: de 4/4 a 3/4 y luego a 6/8, donde las figuras pasan a ser negra con puntillo, corchea y semicorchea"
   tempo_eyebrow: "Tempo"
   tempo_title: "El tempo que necesitas, en un gesto."
   tempo_text: "Arrastra o desplaza la rueda de BPM para ajustes finos. Las flechas dobles saltan a la indicación de tempo anterior o siguiente, y su nombre sigue al BPM."
   tempo_list:
-    - "<strong>De 40 a 300 BPM</strong>, de Largo a Prestissimo."
+    - "<strong>De 20 a 300 BPM</strong>, de Grave a Prestissimo, o marca el tempo con toques."
     - "<strong>Con el teclado:</strong> <kbd>↑</kbd> <kbd>↓</kbd> un BPM, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd> una indicación."
   tempo_link: "El tempo y las indicaciones de tempo →"
   tempo_alt: "Girando la rueda de BPM, saltando a Vivace y Presto con las flechas dobles y volviendo a Allegro"
@@ -121,8 +138,10 @@ features:
     meter: "Compás"
     notes: "División rítmica"
     bar: "Barra de pulsos y péndulo"
+    rhythm: "Ritmo"
     sound: "Sonido"
     timing: "Precisión"
+    practice: "Estudio"
     rise: "Aumento automático"
     keyboard: "Teclado"
     appearance: "Apariencia"
@@ -130,41 +149,58 @@ features:
     platforms: "Plataformas"
     android: "Android"
     updates: "Actualizaciones"
-  tempo_text: "La rueda de BPM fija el tempo de <strong>40 a 300 pulsaciones por minuto</strong>. Bajo el BPM, el nombre de la indicación de tempo sigue al número."
+  tempo_text: "La rueda de BPM fija el tempo de <strong>20 a 300 pulsos por minuto</strong>. Debajo del BPM, el nombre de la indicación de tempo sigue al número."
   tempo_rows:
     - ["Arrastrar o desplazar la rueda", "Ajuste fino, un BPM por fila"]
     - ["%up% Flecha doble izquierda", "La indicación de tempo anterior (más lenta)"]
     - ["%down% Flecha doble derecha", "La siguiente indicación de tempo (más rápida)"]
-  tempo_markings: "Las indicaciones son Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 y Prestissimo 208."
+    - ["%tap% Marcar el tempo", "El tempo que tocas: la media de tus últimos toques"]
+  tempo_markings: "Las indicaciones son Grave 20, Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 y Prestissimo 208."
   tempo_alt: "Girando la rueda de BPM y saltando entre indicaciones de tempo con las flechas dobles"
-  meter_text: "El compás es el botón junto al play. Abre dos ruedas: los <strong>pulsos por compás</strong> (1 a 12) y la <strong>figura que vale un pulso</strong> (2 = blanca, 4 = negra, 8 = corchea)."
+  meter_text: "El compás es el botón junto al de reproducir. Abre dos ruedas: los <strong>pulsos por compás</strong> (1 a 12) y la <strong>figura que vale un pulso</strong> (2 = blanca, 4 = negra, 8 = corchea, 16 = semicorchea)."
   meter_list:
-    - "<strong>Los compases compuestos</strong> —6/8, 9/8 y 12/8— se cuentan en negras con puntillo, cada una con tres corcheas: 2, 3 y 4 pulsos por compás. El BPM cuenta la negra con puntillo."
+    - "<strong>Agrupación:</strong> 6/8, 9/8 y 12/8 se cuentan en negras con puntillo (2, 3 y 4 pulsos por compás, con el BPM contando la negra con puntillo), y 5/8, 7/8 u 11/8 en grupos de dos y de tres (7/8 = 2+2+3). El diálogo Ritmo elige otra agrupación: 5/8 en 3+2, 6/8 en seis, 3/4 a uno."
     - "<strong>Los cambios hechos mientras suena</strong> empiezan en el siguiente pulso, así que la cuenta nunca se rompe."
   meter_alt_dark: "El diálogo de compás con el tema oscuro, en 4/4"
   meter_alt_light: "El diálogo de compás con el tema claro, en 4/4"
   notes_text: "La fila de notas de arriba elige cómo se divide cada pulso. Solo aparecen las figuras que encajan en el pulso del compás actual:"
   notes_rows:
-    - ["x/2 (pulso de blanca)", "Blanca, negra, corchea, semicorchea"]
-    - ["x/4 (pulso de negra)", "Negra, corchea, semicorchea, fusa"]
-    - ["x/8 (pulso de corchea)", "Corchea, semicorchea, fusa"]
-    - ["6/8, 9/8, 12/8 (negra con puntillo)", "Negra con puntillo, corchea, semicorchea"]
-  notes_after: "Si la figura que tenías no encaja en el nuevo compás, la app elige la más larga que sí encaja. Los iconos usan cabezas de nota rellenas, como en la notación estándar."
+    - ["x/2 (pulso de blanca)", "Blanca, negra, corchea, semicorchea; tresillos, quintillos, seisillos"]
+    - ["x/4 (pulso de negra)", "Negra, corchea, semicorchea, fusa; tresillos, quintillos, seisillos"]
+    - ["x/8, x/16 (pulso de corchea o semicorchea)", "Esa figura y las más cortas; tresillos, quintillos, seisillos"]
+    - ["6/8, 9/8, 12/8 (negra con puntillo)", "Negra con puntillo, corchea, semicorchea, fusa; dosillos, cuatrillos"]
+    - ["6/16, 9/16, 12/16 (corchea con puntillo)", "Corchea con puntillo, semicorchea, fusa; dosillos, cuatrillos"]
+    - ["5/8, 7/8… (de dos y de tres)", "Corchea, semicorchea, fusa: todas las corcheas divididas igual"]
+  notes_after: "Si la figura que tenías no cabe en el nuevo compás, la app elige la que cabe con menos notas por pulso. Los iconos usan cabezas de nota rellenas, como en la notación estándar, y el de un grupo irregular muestra su número."
   notes_alt: "Tocando 6/8: cambiando de negra con puntillo a corchea (3 por pulso) y semicorchea (6 por pulso)"
-  bar_text: "Junto al compás, la <strong>barra de pulsos</strong> dibuja el compás entero: un grupo por pulso, una celda por nota de ese pulso. El primer pulso tiene su propio color, y la nota que suena se ilumina."
+  bar_text: "Junto al compás, la <strong>barra de pulsos</strong> dibuja el compás entero: un grupo por pulso, tan ancho como dura el pulso, una celda por nota de ese pulso. Los pulsos fuertes tienen su propio color, los pulsos y subdivisiones mudos se apagan, y la nota que suena se ilumina. <strong>Toca un pulso</strong> para que sea fuerte, normal o mudo."
   bar_label: "Un compás de 4/4 en corcheas: cuatro grupos de dos celdas, el primero resaltado"
   bar_pendulum: "El <strong>péndulo</strong> oscila una vez por pulso —no en cada clic—, así el ojo sigue el pulso mientras el oído escucha las subdivisiones."
   bar_alt: "La barra de pulsos dividiendo cada pulso en 2, 4 y 8 celdas al cambiar la división"
-  sound_text: "Tres clics te dicen dónde estás en el compás sin mirar:"
+  rhythm_text: "El botón %rhythm% junto al compás abre el diálogo <strong>Ritmo</strong>:"
+  rhythm_rows:
+    - ["Agrupación", "Cómo se juntan las notas del compás en pulsos: 5/8 en 2+3 o 3+2, 7/8 en 2+2+3, 2+3+2 o 3+2+2, 6/8 a dos o a seis, 3/4 a uno. Con grupos desiguales, el BPM cuenta la corchea (o la semicorchea)."]
+    - ["Subdivisiones", "Activa o desactiva cada subdivisión del pulso: deja solo el contratiempo, o toca un galope"]
+    - ["Swing", "De recto (50%) a 75%: 60% es 3:2, unos 67% el swing de tresillo del jazz (2:1)"]
+    - ["Polirritmia", "De 2 a 9 clics repartidos por igual en el compás, con un clic grave propio: 3 en 2/4 es 3 contra 2"]
+  rhythm_after: "El diálogo Ritmo se guarda con el tempo y el compás, y los cambios hechos mientras suena empiezan en el pulso siguiente."
+  sound_text: "Cuatro clics te dicen dónde estás en el compás sin mirar:"
   sound_rows:
-    - ["Acento", "El primer pulso del compás: el clic más agudo y fuerte"]
+    - ["Acento", "Un pulso fuerte — el primero del compás, salvo que elijas otros; el clic más agudo y fuerte"]
     - ["Pulso", "Los demás pulsos"]
-    - ["Subdivisión", "Las notas entre los pulsos: un clic suave"]
+    - ["Subdivisión", "Las notas entre los pulsos — un clic suave"]
+    - ["Polirritmia", "Los clics de la polirritmia — un clic más grave, de madera"]
   sound_output: "Elige la <strong>salida de audio</strong> en Ajustes: altavoces, auriculares o una interfaz de audio. Cambiar de dispositivo mientras suena continúa sin cortes en la cuenta."
   timing_text: "Metronom no usa un temporizador para hacer clic. Cada clic se coloca en una muestra exacta del flujo de audio, contada con el reloj de la propia tarjeta de sonido, así que no hay deriva entre el pulso y lo que oyes, a cualquier tempo y durante cualquier tiempo."
   timing_list:
     - "Los clics se generan una vez y se mezclan; la ruta de audio no reserva memoria ni usa bloqueos."
     - "Mientras el metrónomo suena, <strong>la pantalla no se apaga</strong> en macOS y Android."
+  practice_text: "Herramientas para trabajar tu pulso, en el diálogo %rhythm% Ritmo y a su lado:"
+  practice_rows:
+    - ["Compás de cuenta previa", "Antes del primer compás, un compás solo de pulsos, marcado “Cuenta previa” bajo la barra de pulsos"]
+    - ["Compases mudos", "Toca algunos compases y silencia otros (3 y 1, por ejemplo). La barra de pulsos sigue avanzando en el silencio, para que compruebes dónde estás cuando vuelve el clic"]
+    - ["%tap% Marcar el tempo", "Toca el botón a tiempo: el BPM sigue la media de tus últimos cuatro toques, y una pausa de tres segundos vuelve a empezar"]
+    - ["Incremento automático", "En Ajustes: la siguiente indicación de tempo en cada intervalo (abajo)"]
   rise_text: "Para llevar un pasaje a tempo: activa el <strong>Aumento automático de BPM</strong> en Ajustes y elige un intervalo. Mientras el metrónomo suena, cada intervalo lleva el tempo a la <strong>siguiente indicación</strong> —por ejemplo Moderato 108 → Allegro 120 → Vivace 168— hasta Prestissimo."
   rise_rows:
     - ["Intervalo", "30 segundos, 1, 2, 5 o 10 minutos"]
@@ -181,7 +217,7 @@ features:
   appearance_alt_light: "La ventana principal con el tema claro, tocando 4/4 en corcheas"
   settings_rows:
     - ["Modo oscuro", "Tema claro u oscuro"]
-    - ["Guardar el BPM, el compás y la división rítmica", "Los restaura al volver a abrir (activado por defecto)"]
+    - ["Guardar el tempo y el ritmo", "Restaura el tempo, el compás, la figura y el diálogo Ritmo al volver a abrir (activado por defecto)"]
     - ["Aumento automático de BPM", "Siguiente indicación de tempo en cada intervalo"]
     - ["Idioma", "English, Português (Brasil), Español, Français, Italiano; se aplica al volver a abrir"]
     - ["Salida", "El dispositivo de audio en el que sonar"]
@@ -213,13 +249,14 @@ guide:
   quick_after: "Todo puede cambiar mientras suena: un nuevo tempo, compás o división empieza en el siguiente pulso, así que la cuenta nunca se rompe."
   quick_alt: "La ventana principal: las figuras arriba, la rueda de BPM con la indicación de tempo, el metrónomo y, abajo, el play, el compás y la barra de pulsos"
   tempo_title: "1. Tempo (BPM)"
-  tempo_text: "El tempo es la velocidad del <strong>pulso</strong>, en <strong>pulsaciones por minuto</strong>. A 60 BPM hay un pulso por segundo; a 120 BPM, dos. Metronom va de 40 a 300 BPM."
+  tempo_text: "El tempo es la velocidad del <strong>pulso</strong>, en <strong>pulsos por minuto</strong>. A 60 BPM hay un pulso por segundo; a 120 BPM, dos. Metronom va de 20 a 300 BPM."
   tempo_callout: "<strong>El BPM siempre cuenta pulsos, no clics.</strong> Qué figura es el pulso depende del compás (una negra en 4/4, una negra con puntillo en 6/8, ver más abajo). Elegir corcheas o semicorcheas añade clics <em>entre</em> los pulsos; el tempo no cambia."
   tempo_change_title: "Cambiar el tempo"
   tempo_change:
     - "<strong>La rueda:</strong> arrástrala o desplázate sobre ella, un BPM por fila."
     - "<strong>Las flechas dobles</strong> de cada lado saltan a la indicación de tempo anterior (izquierda) o siguiente (derecha)."
     - "<strong>El teclado:</strong> <kbd>↑</kbd> <kbd>↓</kbd> cambian un BPM, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd> saltan una indicación."
+    - "<strong>Marcar el tempo:</strong> toca %tap% unas cuantas veces al ritmo de la música, y el BPM sigue tus toques."
   markings_title: "Indicaciones de tempo"
   markings_text: "La palabra bajo “BPM” es la indicación clásica, en italiano, para la velocidad actual. Cada una empieza en el BPM de abajo y llega hasta la siguiente:"
   tempo_alt: "Girando la rueda de BPM, saltando a Vivace y Presto con la flecha doble derecha y volviendo con la izquierda"
@@ -227,29 +264,32 @@ guide:
   meter_text: "La música agrupa los pulsos en <strong>compases</strong>. La indicación de compás dice cómo, con dos números:"
   meter_list:
     - "<strong>El número de arriba</strong> es cuántos pulsos hay en un compás: de 1 a 12 en la app."
-    - "<strong>El número de abajo</strong> es la figura que vale un pulso: <strong>2</strong> = %half%, <strong>4</strong> = %quarter%, <strong>8</strong> = %eighth%."
+    - "<strong>El número de abajo</strong> es la figura que vale un pulso: <strong>2</strong> = una %half%, <strong>4</strong> = una %quarter%, <strong>8</strong> = una %eighth%, <strong>16</strong> = una %sixteenth%."
   meter_after: "Así, <strong>3/4</strong> son tres pulsos de negra por compás (un vals: <em>UN</em>-dos-tres), y <strong>2/2</strong> (“compasillo partido”) son dos pulsos de blanca. El primer pulso de cada compás lleva el clic de <strong>acento</strong>, así siempre oyes dónde empieza el compás."
-  compound_title: "Compases compuestos: 6/8, 9/8 y 12/8"
-  compound_text: "Cuando el número de abajo es 8 y el de arriba es 6, 9 o 12, las corcheas se sienten en <strong>grupos de tres</strong>. Cada grupo es un pulso, con la duración de una %dq%: así cuentan los músicos una giga o un blues en 12/8. Metronom los cuenta igual:"
+  compound_title: "Agrupación: compases compuestos e irregulares"
+  compound_text: "Cuando el número de abajo es 8 o 16, las notas se sienten en <strong>grupos</strong>. 6, 9 y 12 se dividen en <strong>grupos de tres</strong>: cada grupo es un pulso, que dura una %dq% en 6/8; así cuentan los músicos una giga o un blues en 12/8. 5, 7 y 11 se dividen en <strong>grupos de dos y de tres</strong>. Metronom los cuenta igual:"
   compound_head: ["Compás", "Pulsos por compás", "Un pulso vale", "Se cuenta"]
   compound_rows:
     - ["2/4, 3/4, 4/4, 5/4…", "el número de arriba", "%quarter%", "1 2 3 4"]
     - ["2/2, 3/2…", "el número de arriba", "%half%", "1 2"]
-    - ["3/8, 5/8, 7/8…", "el número de arriba", "%eighth%", "1 2 3"]
+    - ["2/8, 3/8, 4/8…", "el número de arriba", "%eighth%", "1 2 3"]
     - ["6/8", "2", "%dq%", "<em>1</em>-y-a <em>2</em>-y-a"]
-    - ["9/8", "3", "%dq%", "3 grupos de 3 corcheas"]
-    - ["12/8", "4", "%dq%", "4 grupos de 3 corcheas"]
-  compound_after: "En 6/8, 9/8 y 12/8 el <strong>BPM cuenta la negra con puntillo</strong>. 6/8 a 60 BPM son dos pulsos por segundo, cada uno con tres corcheas dentro. 3/8 se cuenta como tres pulsos de corchea."
+    - ["9/8, 12/8", "3, 4", "%dq%", "grupos de 3 corcheas"]
+    - ["6/16, 9/16, 12/16", "2, 3, 4", "%de%", "grupos de 3 semicorcheas"]
+    - ["5/8", "2 (2+3)", "2 o 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2-3"]
+    - ["7/8", "3 (2+2+3)", "2 o 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2 <em>3</em>-2-3"]
+  compound_after: "En 6/8, 9/8 y 12/8 el <strong>BPM cuenta la negra con puntillo</strong>: 6/8 a 60 BPM son dos pulsos por segundo, cada uno con tres corcheas dentro. Cuando los grupos son desiguales, como en 5/8 y 7/8, el <strong>BPM cuenta la corchea</strong> y cada pulso dura dos o tres de ellas. El diálogo <strong>Ritmo</strong> elige otra agrupación: 5/8 en 3+2, 7/8 en 3+2+2, 6/8 en seis corcheas o 3/4 a uno."
   meter_alt: "Cambiando el compás mientras suena: 4/4, luego 3/4 con tres grupos y luego 6/8 con dos pulsos de negra con puntillo"
   notes_title: "3. División rítmica: dividir el pulso"
   notes_text: "La división rítmica es cuántos clics oyes <strong>en cada pulso</strong>. Es donde se encuentran el compás y las figuras: una figura solo se ofrece si cabe un número entero de ellas en un pulso."
   notes_rule: "<strong>Notas por pulso = la duración del pulso ÷ la duración de la figura.</strong>"
   notes_rule_text: "Una %quarter% vale 2 corcheas, 4 semicorcheas u 8 fusas. Una %half% vale 2 negras, 4 corcheas u 8 semicorcheas. Una %dq% vale 3 corcheas o 6 semicorcheas, pero no un número entero de negras, y por eso la negra no se ofrece en 6/8."
-  notes_table_intro: "Eso da estas opciones para cada tipo de pulso (hasta 8 notas por pulso):"
+  notes_tuplets: "Los <strong>grupos irregulares</strong> dividen el propio pulso: en un pulso simple el %triplet% toca 3 notas, el %quintuplet% 5 y el %sextuplet% 6; en un pulso con puntillo el %duplet% toca 2 y el %quartuplet% 4."
+  notes_table_intro: "Eso da estas opciones para cada tipo de pulso (hasta 12 notas por pulso):"
   notes_head: ["Pulso (compás)", "Figuras ofrecidas — notas por pulso"]
-  notes_fallback: "Cuando cambias el compás y tu figura ya no encaja, la app pasa a la figura más larga que sí encaja."
+  notes_fallback: "Cuando cambias el compás y tu figura ya no cabe, la app pasa a la que cabe con menos notas por pulso. En 5/8, 7/8 y las demás agrupaciones desiguales, todas las corcheas se dividen igual: corcheas, semicorcheas o fusas."
   bar_title: "Leer la barra de pulsos"
-  bar_text: "La barra de pulsos, abajo en la ventana, dibuja el compás exactamente así: <strong>un grupo por pulso, una celda por nota</strong>. La celda más grande al principio de cada grupo es el propio pulso; las pequeñas son las subdivisiones. Mientras suena, la nota actual se ilumina."
+  bar_text: "La barra de pulsos, abajo en la ventana, dibuja el compás exactamente así: <strong>un grupo por pulso, una celda por nota</strong>. La celda más grande al comienzo de cada grupo es el pulso en sí; las más pequeñas son las subdivisiones. Mientras suena, la nota actual se ilumina. Cada pulso es tan ancho como dura, y tocar un pulso cambia su acento."
   legend: ["Acento: primer pulso del compás", "Clic del pulso", "Subdivisión: clic suave"]
   example: "%beats% pulsos × %n% = %total% clics por compás"
   example_label: "%sig% en %note%: %beats% grupos de %n% celdas"
@@ -268,7 +308,15 @@ guide:
     - "<strong>6/8 marcado ♪ = 180:</strong> una negra con puntillo vale 3 corcheas, así que pon <strong>180 ÷ 3 = 60</strong> BPM y elige %eighth% para oír cada corchea."
     - "<strong>2/2 marcado ♩ = 160:</strong> una blanca vale 2 negras, así que pon <strong>160 ÷ 2 = 80</strong> BPM y elige %quarter%."
     - "<strong>4/4 marcado ♪ = 140:</strong> pon <strong>70</strong> BPM con %eighth%, o 140 con %quarter% si prefieres sentir las corcheas como pulsos."
-  practice_title: "4. Estudiar hasta llegar al tempo"
+  rhythm_title: "4. Ritmo: acentos, swing y polirritmia"
+  rhythm_text: "La barra de pulsos y el diálogo %rhythm% <strong>Ritmo</strong> dan forma al sonido del compás:"
+  rhythm_list:
+    - "<strong>Acentos:</strong> toca un pulso en la barra de pulsos para que sea fuerte, normal o mudo. Acentúa el 2 y el 4 en 4/4 para un backbeat, o silencia todos los pulsos menos el primero para tocar con menos ayuda."
+    - "<strong>Subdivisiones:</strong> activa o desactiva subdivisiones sueltas. En 4/4 con %sixteenth%, dejar la 1.ª y la 4.ª toca un galope; dejar solo la 3.ª toca el contratiempo."
+    - "<strong>Swing:</strong> hace desigual cada par de subdivisiones. 50% es recto, 60% es 3:2, unos 67% el swing de tresillo del jazz (2:1) y 75% una corchea con puntillo y una semicorchea (3:1)."
+    - "<strong>Polirritmia:</strong> de 2 a 9 clics repartidos por igual en el compás, con sonido propio. 3 en 2/4 es 3 contra 2; 3 en 4/4 es 3 contra 4."
+  rhythm_after: "El swing necesita pares de subdivisiones, como corcheas o semicorcheas, así que se desactiva con los grupos irregulares."
+  practice_title: "5. Estudiar hasta llegar al tempo"
   practice_text: "Empieza un pasaje difícil a un tempo que toques limpio y deja que el metrónomo te empuje:"
   practice_steps:
     - "Abre los <strong>Ajustes</strong> %gear% y activa el <strong>Aumento automático de BPM</strong>."
@@ -276,8 +324,13 @@ guide:
     - "Toca. En cada intervalo el tempo pasa a la <strong>siguiente indicación</strong> —Andante 76 → Moderato 108 → Allegro 120…— hasta Prestissimo. Solo cuenta mientras el metrónomo suena."
   practice_after: "Para subir más despacio, deja el aumento automático desactivado y pulsa <kbd>↑</kbd> unos pocos BPM cada vez entre repeticiones."
   practice_alt: "Al activar el aumento automático en Ajustes aparece el control del intervalo, en un minuto"
-  remember_title: "5. La próxima vez"
-  remember_text: "Con <strong>Guardar el BPM, el compás y la división rítmica</strong> activado (por defecto), la app se abre donde la dejaste. Desactívalo en Ajustes para empezar siempre a 120 BPM en 4/4."
+  practice_tools_title: "Otras formas de estudiar"
+  practice_tools:
+    - "<strong>Compás de cuenta previa:</strong> un compás de pulsos antes de que empiece la música, para que entres a tiempo."
+    - "<strong>Compases mudos:</strong> toca algunos compases y silencia otros, 3 y 1 por ejemplo. Si vas adelantado o atrasado cuando vuelve el clic, tu pulso interno se movió."
+    - "<strong>Marcar el tempo:</strong> toca %tap% unas cuantas veces junto con una grabación para averiguar su tempo."
+  remember_title: "6. La próxima vez"
+  remember_text: "Con <strong>Guardar el tempo y el ritmo</strong> activado (por defecto), la app se abre donde la dejaste: tempo, compás, figura y el diálogo Ritmo. Desactívalo en Ajustes para empezar siempre a 120 BPM en 4/4."
 
 download:
   eyebrow: "Descargar"
@@ -317,10 +370,10 @@ privacy:
   eyebrow: "Privacidad"
   title: "Política de privacidad"
   lead: "Metronom no recopila datos personales. Nada de lo que haces en la app sale de tu dispositivo."
-  updated: "Última actualización: 20 de noviembre de 2026"
+  updated: "Última actualización: 2 de diciembre de 2026"
   sections:
     - ["Qué recopila la app", "Nada. No hay cuenta, analíticas, publicidad, informes de fallos ni seguimiento de ningún tipo. La app de Android ni siquiera pide acceso a internet."]
-    - ["Qué queda en tu dispositivo", "Tus ajustes — tempo, compás, figura, tema, idioma y salida de audio — se guardan en el dispositivo, solo para restaurarlos la próxima vez que abras la app. Desinstalar la app los borra. En Android quedan fuera de las copias de seguridad del dispositivo."]
+    - ["Qué queda en tu dispositivo", "Tus ajustes — tempo, compás, figura, ritmo, tema, idioma y salida de audio — se guardan en el dispositivo, solo para restaurarlos la próxima vez que abras la app. Desinstalar la app los borra. En Android quedan fuera de las copias de seguridad del dispositivo."]
     - ["Permisos en Android", "<strong>Notificaciones:</strong> para mostrar la notificación con el tempo, el compás y Detener/Continuar mientras suena el metrónomo.", "<strong>Servicio en primer plano (reproducción multimedia):</strong> para que el metrónomo siga sonando cuando cambias de app o apagas la pantalla. Termina cuando detienes el metrónomo desde la notificación y la descartas, o cierras la app desde las recientes."]
     - ["Enlaces y actualizaciones", "El botón Ayuda abre este sitio en tu navegador. El sitio está alojado en GitHub Pages, y su página Descargar consulta la API de GitHub para conocer la última versión; a esas consultas se aplica la <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">declaración de privacidad de GitHub</a>.", "En macOS, una vez al día Metronom busca una versión nueva en GitHub. La comprobación no envía datos personales, solo la petición que haría cualquier navegador para descargar un archivo."]
     - ["Niños", "Metronom es apto para todas las edades y no recopila datos de nadie, niños incluidos."]

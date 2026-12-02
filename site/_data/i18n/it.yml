@@ -21,6 +21,12 @@ notes:
   eighth: "croma"
   sixteenth: "semicroma"
   thirtysecond: "biscroma"
+  de: "croma puntata"
+  duplet: "duina"
+  triplet: "terzina"
+  quartuplet: "quartina"
+  quintuplet: "quintina"
+  sextuplet: "sestina"
 labels:
   half: "Minima"
   dq: "Semiminima puntata"
@@ -28,8 +34,15 @@ labels:
   eighth: "Croma"
   sixteenth: "Semicroma"
   thirtysecond: "Biscroma"
+  de: "Croma puntata"
+  duplet: "Duina"
+  triplet: "Terzina"
+  quartuplet: "Quartina"
+  quintuplet: "Quintina"
+  sextuplet: "Sestina"
 
 markings:
+  - ["Grave", "20 · molto lento, solenne"]
   - ["Largo", "40 · molto lento, ampio"]
   - ["Larghetto", "60 · piuttosto ampio"]
   - ["Adagio", "66 · lento, comodo"]
@@ -49,14 +62,16 @@ js:
   beats: ["battito", "battiti"]
   clicks: ["clic", "clic"]
   result: "<strong>{sig}</strong> ha {beats} per battuta, e ogni battito vale una <strong>{beat}</strong>{compound}. {label}: <strong>{perBeat} per battito</strong>, {clicks} per battuta. A {bpm} BPM sono {perMinute} clic al minuto ({perSecond} al secondo)."
+  result_grouped: "<strong>{sig}</strong> si raggruppa in <strong>{groups}</strong>: {beats} per battuta, ognuno di due o tre unità, e il BPM conta l’unità, la <strong>{unit}</strong>. {label}: {clicks} per battuta. A {bpm} BPM sono {perMinute} clic al minuto ({perSecond} al secondo)."
   compound: " (tre crome)"
+  compound16: " (tre semicrome)"
   bar_label: "{sig} in {note}: {beats} gruppi di {perBeat} celle"
   no_audio: "Questo browser non può riprodurre suoni."
 
 home:
   badge: "Nuovo ai tempi musicali? Leggi come si usa"
   title: "Tieni il tempo. Senti ogni battito."
-  lead: "Metronom è un metronomo libero e open source per macOS e Android: clic precisi al campione, tempi musicali da 1/2 a 12/8 e suddivisioni che dividono ogni battito come lo conti tu."
+  lead: "Metronom è un metronomo libero e open source per macOS e Android: clic precisi al campione, tempi musicali da 1/2 a 12/16, tempi irregolari, gruppi irregolari, swing e poliritmi."
   download: "Scarica"
   guide: "Come si usa"
   note: "Libero e open source · macOS 14.4+ · Android"
@@ -69,12 +84,13 @@ home:
   grid_lead: "Scegli un andamento, un tempo musicale e una divisione ritmica, poi premi play. Il resto non ti intralcia."
   cards:
     timing: ["Precisione al campione", "I clic sono programmati sull’orologio audio, non su un timer, quindi il battito non deriva mai: né dopo un minuto, né dopo un’ora."]
-    tempo: ["Andamento da 40 a 300 BPM", "Gira la rotella dei BPM, avanza di un BPM alla volta o salta tra le indicazioni classiche, da Largo a Prestissimo."]
-    meter: ["Tempi musicali", "Da 1 a 12 battiti su minima, semiminima o croma. 6/8, 9/8 e 12/8 si contano in semiminime puntate, come li sentono i musicisti."]
-    notes: ["Suddivisioni che seguono il battito", "Crome, semicrome o biscrome dividono ogni battito, e vengono proposte solo le figure adatte al tempo musicale."]
-    sound: ["Tre clic", "Un accento sul primo battito della battuta, un clic medio sugli altri battiti e un clic leggero sulle suddivisioni."]
+    tempo: ["Andamento da 20 a 300 BPM", "Gira la ruota dei BPM, batti l’andamento o salta tra le indicazioni classiche, da Grave a Prestissimo."]
+    meter: ["Tempi musicali", "Da 1 a 12 battiti su minima, semiminima, croma o semicroma. Il 6/8 si sente in semiminime puntate e il 7/8 in 2+2+3 — e puoi scegliere un altro raggruppamento."]
+    notes: ["Suddivisioni e gruppi irregolari", "Dalle crome alle biscrome, terzine, quintine e sestine, o duine in 6/8. Viene proposto solo ciò che sta nel battito."]
+    sound: ["Accenti a tua scelta", "Forte, normale o muto su ogni battito, un clic morbido sulle suddivisioni e un clic tutto suo per i poliritmi."]
     bar: ["Guarda la battuta", "La barra dei battiti mostra un gruppo per battito con una cella per nota, e il pendolo oscilla una volta per battito."]
-    rise: ["Accelera mentre studi", "L’aumento automatico passa all’indicazione di andamento successiva ogni 30 secondi fino a 10 minuti, così il passaggio accelera mentre suoni."]
+    rhythm: ["Swing e poliritmi", "Fai swingare le suddivisioni, da dritte fino a 3:1, silenzia quelle che vuoi e suona 3 contro 2 — o fino a 9 clic contro la battuta."]
+    rise: ["Strumenti di studio", "Una battuta di conteggio, battute mute che mettono alla prova il tuo tempo interno, l’andamento battuto e l’incremento automatico per portare un passaggio a velocità."]
     native: ["Nativo su ogni piattaforma", "Una finestra traslucida e sfocata con controlli nativi su macOS; Material su Android. Temi chiaro e scuro ovunque."]
     keyboard: ["Mani sullo strumento", "<kbd>Spazio</kbd> avvia e ferma, <kbd>↑</kbd> <kbd>↓</kbd> cambiano i BPM, <kbd>Pag ↑</kbd> <kbd>Pag ↓</kbd> saltano tra le indicazioni."]
   notes_eyebrow: "Divisione ritmica"
@@ -83,21 +99,22 @@ home:
   notes_list:
     - "<strong>Il battito resta il battito:</strong> i BPM e il pendolo continuano a contare i battiti mentre i clic riempiono lo spazio in mezzo."
     - "<strong>Cambiala mentre suona:</strong> la nuova divisione parte dal battito successivo, così il conteggio non si interrompe mai."
+    - "<strong>Gruppi irregolari:</strong> terzine, quintine e sestine in un battito semplice; duine e quartine in uno puntato."
   notes_link: "Come la divisione ritmica si lega al tempo musicale →"
   notes_alt: "In 4/4 a 120 BPM passando da semiminima a croma, semicroma e biscroma; la barra divide ogni battito in 2, 4 e 8 celle"
   meter_eyebrow: "Tempi musicali"
   meter_title: "Dal valzer al blues in 12/8."
-  meter_text: "Tocca il tempo musicale accanto al play e gira le rotelle: da 1 a 12 battiti su minima, semiminima o croma."
+  meter_text: "Tocca il tempo musicale accanto a play e gira le ruote: da 1 a 12 battiti su minima, semiminima, croma o semicroma."
   meter_list:
-    - "<strong>I tempi composti</strong> — 6/8, 9/8 e 12/8 — si contano in semiminime puntate, ognuna divisa in tre crome."
-    - "<strong>Il primo battito è accentato</strong>, così sai sempre dove inizia la battuta."
+    - "<strong>I tempi composti</strong> — 6/8, 9/8 e 12/8 — si contano in semiminime puntate, e <strong>i tempi irregolari</strong> come 5/8 e 7/8 in gruppi di due e di tre."
+    - "<strong>Qualsiasi battito si può accentare:</strong> toccalo nella barra dei battiti per renderlo forte, normale o muto."
   meter_link: "Leggere un tempo musicale →"
   meter_alt: "Cambiare il tempo musicale mentre suona: da 4/4 a 3/4, poi a 6/8, dove le figure diventano semiminima puntata, croma e semicroma"
   tempo_eyebrow: "Andamento"
   tempo_title: "L’andamento che ti serve, in un gesto."
   tempo_text: "Trascina o scorri la rotella dei BPM per le regolazioni fini. Le doppie frecce saltano all’indicazione di andamento precedente o successiva, e il suo nome segue i BPM."
   tempo_list:
-    - "<strong>Da 40 a 300 BPM</strong>, da Largo a Prestissimo."
+    - "<strong>Da 20 a 300 BPM</strong>, da Grave a Prestissimo — o batti l’andamento."
     - "<strong>Dalla tastiera:</strong> <kbd>↑</kbd> <kbd>↓</kbd> un BPM, <kbd>Pag ↑</kbd> <kbd>Pag ↓</kbd> un’indicazione."
   tempo_link: "L’andamento e le sue indicazioni →"
   tempo_alt: "Girando la rotella dei BPM, saltando a Vivace e Presto con le doppie frecce e tornando ad Allegro"
@@ -121,8 +138,10 @@ features:
     meter: "Tempo musicale"
     notes: "Divisione ritmica"
     bar: "Barra dei battiti e pendolo"
+    rhythm: "Ritmo"
     sound: "Suono"
     timing: "Precisione"
+    practice: "Studio"
     rise: "Aumento automatico"
     keyboard: "Tastiera"
     appearance: "Aspetto"
@@ -130,41 +149,58 @@ features:
     platforms: "Piattaforme"
     android: "Android"
     updates: "Aggiornamenti"
-  tempo_text: "La rotella dei BPM imposta l’andamento da <strong>40 a 300 battiti al minuto</strong>. Sotto i BPM, il nome dell’indicazione di andamento segue il numero."
+  tempo_text: "La ruota dei BPM imposta l’andamento da <strong>20 a 300 battiti al minuto</strong>. Sotto i BPM, il nome dell’indicazione di andamento segue il numero."
   tempo_rows:
     - ["Trascinare o scorrere la rotella", "Regolazione fine, un BPM per riga"]
     - ["%up% Doppia freccia a sinistra", "L’indicazione di andamento precedente (più lenta)"]
     - ["%down% Doppia freccia a destra", "L’indicazione di andamento successiva (più veloce)"]
-  tempo_markings: "Le indicazioni sono Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 e Prestissimo 208."
+    - ["%tap% Batti il tempo", "L’andamento che batti: la media dei tuoi ultimi tocchi"]
+  tempo_markings: "Le indicazioni sono Grave 20, Largo 40, Larghetto 60, Adagio 66, Andante 76, Moderato 108, Allegro 120, Vivace 168, Presto 184 e Prestissimo 208."
   tempo_alt: "Girando la rotella dei BPM e saltando tra le indicazioni di andamento con le doppie frecce"
-  meter_text: "Il tempo musicale è il pulsante accanto al play. Apre due rotelle: i <strong>battiti per battuta</strong> (da 1 a 12) e la <strong>figura che vale un battito</strong> (2 = minima, 4 = semiminima, 8 = croma)."
+  meter_text: "Il tempo musicale è il pulsante accanto a play. Apre due ruote: i <strong>battiti per battuta</strong> (da 1 a 12) e la <strong>figura che vale un battito</strong> (2 = minima, 4 = semiminima, 8 = croma, 16 = semicroma)."
   meter_list:
-    - "<strong>I tempi composti</strong> — 6/8, 9/8 e 12/8 — si contano in semiminime puntate, ognuna divisa in tre crome: 2, 3 e 4 battiti per battuta. I BPM contano la semiminima puntata."
+    - "<strong>Raggruppamento:</strong> 6/8, 9/8 e 12/8 si contano in semiminime puntate (2, 3 e 4 battiti per battuta, con il BPM che conta la semiminima puntata), e 5/8, 7/8 o 11/8 in gruppi di due e di tre (7/8 = 2+2+3). La finestra Ritmo sceglie un altro raggruppamento: 5/8 in 3+2, 6/8 in sei, 3/4 in uno."
     - "<strong>Le modifiche fatte mentre suona</strong> partono dal battito successivo, così il conteggio non si interrompe mai."
   meter_alt_dark: "La finestra del tempo musicale con il tema scuro, su 4/4"
   meter_alt_light: "La finestra del tempo musicale con il tema chiaro, su 4/4"
   notes_text: "La fila di note in alto sceglie come si divide ogni battito. Compaiono solo le figure adatte al battito del tempo musicale attuale:"
   notes_rows:
-    - ["x/2 (battito di minima)", "Minima, semiminima, croma, semicroma"]
-    - ["x/4 (battito di semiminima)", "Semiminima, croma, semicroma, biscroma"]
-    - ["x/8 (battito di croma)", "Croma, semicroma, biscroma"]
-    - ["6/8, 9/8, 12/8 (semiminima puntata)", "Semiminima puntata, croma, semicroma"]
-  notes_after: "Se la figura che avevi non va bene con il nuovo tempo musicale, l’app sceglie la più lunga che va bene. Le icone hanno teste di nota piene, come nella notazione standard."
+    - ["x/2 (battito di minima)", "Minima, semiminima, croma, semicroma; terzine, quintine, sestine"]
+    - ["x/4 (battito di semiminima)", "Semiminima, croma, semicroma, biscroma; terzine, quintine, sestine"]
+    - ["x/8, x/16 (battito di croma o di semicroma)", "Quella figura e le più brevi; terzine, quintine, sestine"]
+    - ["6/8, 9/8, 12/8 (semiminima puntata)", "Semiminima puntata, croma, semicroma, biscroma; duine, quartine"]
+    - ["6/16, 9/16, 12/16 (croma puntata)", "Croma puntata, semicroma, biscroma; duine, quartine"]
+    - ["5/8, 7/8… (per due e per tre)", "Croma, semicroma, biscroma — tutte le crome divise allo stesso modo"]
+  notes_after: "Se la figura che avevi non sta nel nuovo tempo musicale, l’app sceglie quella che ci sta con meno note per battito. Le icone usano teste di nota piene, come nella notazione standard, e quella di un gruppo irregolare mostra il suo numero."
   notes_alt: "In 6/8: da semiminima puntata a croma (3 per battito) e semicroma (6 per battito)"
-  bar_text: "Accanto al tempo musicale, la <strong>barra dei battiti</strong> disegna tutta la battuta: un gruppo per battito, una cella per ogni nota di quel battito. Il primo battito ha un colore proprio, e la nota che suona si accende."
+  bar_text: "Accanto al tempo musicale, la <strong>barra dei battiti</strong> disegna l’intera battuta: un gruppo per battito, largo quanto dura il battito, una cella per nota di quel battito. I battiti forti hanno un colore proprio, battiti e suddivisioni muti si attenuano, e la nota che suona si accende. <strong>Tocca un battito</strong> per renderlo forte, normale o muto."
   bar_label: "Una battuta in 4/4 a crome: quattro gruppi di due celle, il primo evidenziato"
   bar_pendulum: "Il <strong>pendolo</strong> oscilla una volta per battito — non a ogni clic — così l’occhio segue la pulsazione mentre l’orecchio sente le suddivisioni."
   bar_alt: "La barra dei battiti che divide ogni battito in 2, 4 e 8 celle al cambiare della divisione"
-  sound_text: "Tre clic ti dicono dove sei nella battuta senza guardare:"
+  rhythm_text: "Il pulsante %rhythm% accanto al tempo musicale apre la finestra <strong>Ritmo</strong>:"
+  rhythm_rows:
+    - ["Raggruppamento", "Come le note della battuta si raggruppano in battiti: 5/8 in 2+3 o 3+2, 7/8 in 2+2+3, 2+3+2 o 3+2+2, 6/8 in due o in sei, 3/4 in uno. Con gruppi disuguali il BPM conta la croma (o la semicroma)."]
+    - ["Suddivisioni", "Attiva o spegne ogni suddivisione del battito: tieni solo il controtempo, o suona un galoppo"]
+    - ["Swing", "Da dritto (50%) a 75%: 60% è 3:2, circa 67% lo swing in terzina del jazz (2:1)"]
+    - ["Poliritmia", "Da 2 a 9 clic distribuiti in modo uguale sulla battuta, con un clic grave tutto loro: 3 in 2/4 è 3 contro 2"]
+  rhythm_after: "La finestra Ritmo viene salvata con l’andamento e il tempo musicale, e ciò che cambia durante la riproduzione parte dal battito successivo."
+  sound_text: "Quattro clic ti dicono dove sei nella battuta senza guardare:"
   sound_rows:
-    - ["Accento", "Il primo battito della battuta — il clic più acuto e forte"]
+    - ["Accento", "Un battito forte — il primo della battuta, salvo che tu ne scelga altri; il clic più acuto e più forte"]
     - ["Battito", "Gli altri battiti"]
-    - ["Suddivisione", "Le note tra i battiti — un clic leggero"]
+    - ["Suddivisione", "Le note tra i battiti — un clic morbido"]
+    - ["Poliritmia", "I clic di un poliritmo — un clic più grave, legnoso"]
   sound_output: "Scegli l’<strong>uscita audio</strong> nelle Impostazioni: altoparlanti, cuffie o un’interfaccia audio. Cambiare dispositivo mentre suona continua senza buchi nel conteggio."
   timing_text: "Metronom non usa un timer per i clic. Ogni clic è posto su un campione esatto del flusso audio, contato sull’orologio della scheda audio stessa: nessuna deriva tra il battito e ciò che senti, a qualsiasi andamento e per qualsiasi durata."
   timing_list:
     - "I clic sono generati una volta e mixati; il percorso audio non alloca memoria e non usa lock."
     - "Mentre il metronomo suona, <strong>lo schermo resta acceso</strong> su macOS e Android."
+  practice_text: "Strumenti per lavorare sul tuo tempo, nella finestra %rhythm% Ritmo e accanto:"
+  practice_rows:
+    - ["Battuta di conteggio", "Prima della prima battuta, una battuta di soli battiti, segnata “Conteggio” sotto la barra dei battiti"]
+    - ["Battute mute", "Suona alcune battute e ne silenzia altre (3 e 1, per esempio). La barra dei battiti continua nel silenzio, così controlli dove sei quando il clic ritorna"]
+    - ["%tap% Batti il tempo", "Tocca il pulsante a tempo: i BPM seguono la media dei tuoi ultimi quattro tocchi, e una pausa di tre secondi ricomincia"]
+    - ["Incremento automatico", "Nelle Impostazioni: l’indicazione di andamento successiva a ogni intervallo (sotto)"]
   rise_text: "Per portare un passaggio a tempo: attiva l’<strong>Aumento automatico del BPM</strong> nelle Impostazioni e scegli un intervallo. Mentre il metronomo suona, ogni intervallo porta l’andamento all’<strong>indicazione successiva</strong> — per esempio Moderato 108 → Allegro 120 → Vivace 168 — fino a Prestissimo."
   rise_rows:
     - ["Intervallo", "30 secondi, 1, 2, 5 o 10 minuti"]
@@ -181,7 +217,7 @@ features:
   appearance_alt_light: "La finestra principale con il tema chiaro, in 4/4 a crome"
   settings_rows:
     - ["Modalità scura", "Tema chiaro o scuro"]
-    - ["Salva il BPM, il tempo musicale e la divisione ritmica", "Li ripristina al prossimo avvio (attivo per impostazione predefinita)"]
+    - ["Salva il tempo e il ritmo", "Ripristina l’andamento, il tempo musicale, la figura e la finestra Ritmo al prossimo avvio (attivo per impostazione predefinita)"]
     - ["Aumento automatico del BPM", "Indicazione di andamento successiva a ogni intervallo"]
     - ["Lingua", "English, Português (Brasil), Español, Français, Italiano; applicata al prossimo avvio"]
     - ["Uscita", "Il dispositivo audio su cui suonare"]
@@ -213,13 +249,14 @@ guide:
   quick_after: "Tutto può cambiare mentre suona: un nuovo andamento, tempo musicale o divisione parte dal battito successivo, così il conteggio non si interrompe mai."
   quick_alt: "La finestra principale: le figure in alto, la rotella dei BPM con l’indicazione di andamento, il metronomo e, in basso, il play, il tempo musicale e la barra dei battiti"
   tempo_title: "1. Andamento (BPM)"
-  tempo_text: "L’andamento è la velocità del <strong>battito</strong>, in <strong>battiti al minuto</strong>. A 60 BPM c’è un battito al secondo; a 120 BPM, due. Metronom va da 40 a 300 BPM."
+  tempo_text: "L’andamento è la velocità del <strong>battito</strong>, in <strong>battiti al minuto</strong>. A 60 BPM c’è un battito al secondo; a 120 BPM, due. Metronom va da 20 a 300 BPM."
   tempo_callout: "<strong>I BPM contano sempre battiti, non clic.</strong> Quale figura è il battito dipende dal tempo musicale (una semiminima in 4/4, una semiminima puntata in 6/8, vedi sotto). Scegliere crome o semicrome aggiunge clic <em>tra</em> i battiti; l’andamento non cambia."
   tempo_change_title: "Cambiare l’andamento"
   tempo_change:
     - "<strong>La rotella:</strong> trascinala o scorri sopra, un BPM per riga."
     - "<strong>Le doppie frecce</strong> ai lati saltano all’indicazione di andamento precedente (sinistra) o successiva (destra)."
     - "<strong>La tastiera:</strong> <kbd>↑</kbd> <kbd>↓</kbd> cambiano di un BPM, <kbd>Pag ↑</kbd> <kbd>Pag ↓</kbd> di un’indicazione."
+    - "<strong>Batti il tempo:</strong> tocca %tap% qualche volta a tempo con la musica, e i BPM seguono i tuoi tocchi."
   markings_title: "Indicazioni di andamento"
   markings_text: "La parola sotto “BPM” è l’indicazione di andamento classica per la velocità attuale. Ognuna parte dal BPM qui sotto e arriva fino alla successiva:"
   tempo_alt: "Girando la rotella dei BPM, saltando a Vivace e Presto con la doppia freccia destra e tornando con quella sinistra"
@@ -227,29 +264,32 @@ guide:
   meter_text: "La musica raggruppa i battiti in <strong>battute</strong>. Il tempo musicale dice come, con due numeri:"
   meter_list:
     - "<strong>Il numero in alto</strong> è quanti battiti ci sono in una battuta — da 1 a 12 nell’app."
-    - "<strong>Il numero in basso</strong> è la figura che vale un battito: <strong>2</strong> = %half%, <strong>4</strong> = %quarter%, <strong>8</strong> = %eighth%."
+    - "<strong>Il numero in basso</strong> è la figura che vale un battito: <strong>2</strong> = una %half%, <strong>4</strong> = una %quarter%, <strong>8</strong> = una %eighth%, <strong>16</strong> = una %sixteenth%."
   meter_after: "Quindi <strong>3/4</strong> sono tre battiti di semiminima per battuta (un valzer: <em>UN</em>-due-tre), e <strong>2/2</strong> (“tempo tagliato”) sono due battiti di minima. Il primo battito di ogni battuta riceve il clic di <strong>accento</strong>, così senti sempre dove inizia la battuta."
-  compound_title: "Tempi composti: 6/8, 9/8 e 12/8"
-  compound_text: "Quando il numero in basso è 8 e quello in alto è 6, 9 o 12, le crome si sentono a <strong>gruppi di tre</strong>. Ogni gruppo è un battito, lungo una %dq% — è così che i musicisti contano una tarantella o un blues in 12/8. Metronom li conta allo stesso modo:"
+  compound_title: "Raggruppamento: tempi composti e irregolari"
+  compound_text: "Quando il numero in basso è 8 o 16, le note si sentono a <strong>gruppi</strong>. 6, 9 e 12 si dividono in <strong>gruppi di tre</strong>: ogni gruppo è un battito, lungo una %dq% in 6/8 — è così che i musicisti contano una giga o un blues in 12/8. 5, 7 e 11 si dividono in <strong>gruppi di due e di tre</strong>. Metronom li conta allo stesso modo:"
   compound_head: ["Tempo musicale", "Battiti per battuta", "Un battito vale", "Si conta"]
   compound_rows:
     - ["2/4, 3/4, 4/4, 5/4…", "il numero in alto", "%quarter%", "1 2 3 4"]
     - ["2/2, 3/2…", "il numero in alto", "%half%", "1 2"]
-    - ["3/8, 5/8, 7/8…", "il numero in alto", "%eighth%", "1 2 3"]
+    - ["2/8, 3/8, 4/8…", "il numero in alto", "%eighth%", "1 2 3"]
     - ["6/8", "2", "%dq%", "<em>1</em>-e-a <em>2</em>-e-a"]
-    - ["9/8", "3", "%dq%", "3 gruppi di 3 crome"]
-    - ["12/8", "4", "%dq%", "4 gruppi di 3 crome"]
-  compound_after: "In 6/8, 9/8 e 12/8 i <strong>BPM contano la semiminima puntata</strong>. 6/8 a 60 BPM sono due battiti al secondo, ognuno con tre crome dentro. 3/8 si conta come tre battiti di croma."
+    - ["9/8, 12/8", "3, 4", "%dq%", "gruppi di 3 crome"]
+    - ["6/16, 9/16, 12/16", "2, 3, 4", "%de%", "gruppi di 3 semicrome"]
+    - ["5/8", "2 (2+3)", "2 o 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2-3"]
+    - ["7/8", "3 (2+2+3)", "2 o 3 × %eighth%", "<em>1</em>-2 <em>2</em>-2 <em>3</em>-2-3"]
+  compound_after: "In 6/8, 9/8 e 12/8 il <strong>BPM conta la semiminima puntata</strong>: un 6/8 a 60 BPM sono due battiti al secondo, ognuno con tre crome dentro. Quando i gruppi sono disuguali, come in 5/8 e 7/8, il <strong>BPM conta la croma</strong> e ogni battito ne dura due o tre. La finestra <strong>Ritmo</strong> sceglie un altro raggruppamento — 5/8 in 3+2, 7/8 in 3+2+2, 6/8 in sei crome o 3/4 in uno."
   meter_alt: "Cambiare il tempo musicale mentre suona: 4/4, poi 3/4 con tre gruppi, poi 6/8 con due battiti di semiminima puntata"
   notes_title: "3. Divisione ritmica: dividere il battito"
   notes_text: "La divisione ritmica è quanti clic senti <strong>in ogni battito</strong>. È qui che il tempo musicale e le figure si incontrano: una figura viene proposta solo se un numero intero di esse sta in un battito."
   notes_rule: "<strong>Note per battito = la durata del battito ÷ la durata della figura.</strong>"
   notes_rule_text: "Una %quarter% vale 2 crome, 4 semicrome o 8 biscrome. Una %half% vale 2 semiminime, 4 crome o 8 semicrome. Una %dq% vale 3 crome o 6 semicrome — ma non un numero intero di semiminime, ed è per questo che la semiminima non viene proposta in 6/8."
-  notes_table_intro: "Questo dà queste scelte per ogni tipo di battito (fino a 8 note per battito):"
+  notes_tuplets: "I <strong>gruppi irregolari</strong> dividono il battito stesso: in un battito semplice la %triplet% suona 3 note, la %quintuplet% 5 e la %sextuplet% 6; in un battito puntato la %duplet% ne suona 2 e la %quartuplet% 4."
+  notes_table_intro: "Ne risultano queste scelte per ogni tipo di battito (fino a 12 note per battito):"
   notes_head: ["Battito (tempo musicale)", "Figure proposte — note per battito"]
-  notes_fallback: "Quando cambi il tempo musicale e la tua figura non va più bene, l’app passa alla figura più lunga che va bene."
+  notes_fallback: "Quando cambi tempo musicale e la tua figura non ci sta più, l’app passa a quella che ci sta con meno note per battito. In 5/8, 7/8 e negli altri raggruppamenti disuguali, tutte le crome si dividono allo stesso modo: crome, semicrome o biscrome."
   bar_title: "Leggere la barra dei battiti"
-  bar_text: "La barra dei battiti, in basso nella finestra, disegna la battuta esattamente così: <strong>un gruppo per battito, una cella per nota</strong>. La cella più grande all’inizio di ogni gruppo è il battito stesso; quelle più piccole sono le suddivisioni. Mentre suona, la nota corrente si accende."
+  bar_text: "La barra dei battiti, in fondo alla finestra, disegna la battuta esattamente così: <strong>un gruppo per battito, una cella per nota</strong>. La cella più grande all’inizio di ogni gruppo è il battito stesso; le più piccole sono le suddivisioni. Mentre suona, la nota corrente si accende. Ogni battito è largo quanto dura, e toccare un battito ne cambia l’accento."
   legend: ["Accento — primo battito della battuta", "Clic del battito", "Suddivisione — clic leggero"]
   example: "%beats% battiti × %n% = %total% clic per battuta"
   example_label: "%sig% in %note%: %beats% gruppi di %n% celle"
@@ -268,7 +308,15 @@ guide:
     - "<strong>6/8 con ♪ = 180:</strong> una semiminima puntata vale 3 crome, quindi imposta <strong>180 ÷ 3 = 60</strong> BPM e scegli %eighth% per sentire ogni croma."
     - "<strong>2/2 con ♩ = 160:</strong> una minima vale 2 semiminime, quindi imposta <strong>160 ÷ 2 = 80</strong> BPM e scegli %quarter%."
     - "<strong>4/4 con ♪ = 140:</strong> imposta <strong>70</strong> BPM con %eighth% — oppure 140 con %quarter% se preferisci sentire le crome come battiti."
-  practice_title: "4. Studiare fino all’andamento"
+  rhythm_title: "4. Ritmo: accenti, swing e poliritmi"
+  rhythm_text: "La barra dei battiti e la finestra %rhythm% <strong>Ritmo</strong> danno forma al suono della battuta:"
+  rhythm_list:
+    - "<strong>Accenti:</strong> tocca un battito nella barra dei battiti per renderlo forte, normale o muto. Accenta il 2 e il 4 in 4/4 per un backbeat, o silenzia tutti i battiti tranne il primo per suonare con meno aiuto."
+    - "<strong>Suddivisioni:</strong> attiva o spegni singole suddivisioni. In 4/4 a %sixteenth%, tenere la 1ª e la 4ª suona un galoppo; tenere solo la 3ª suona il controtempo."
+    - "<strong>Swing:</strong> rende disuguale ogni coppia di suddivisioni. 50% è dritto, 60% è 3:2, circa 67% lo swing in terzina del jazz (2:1) e 75% una croma puntata e una semicroma (3:1)."
+    - "<strong>Poliritmia:</strong> da 2 a 9 clic distribuiti in modo uguale sulla battuta, con un suono tutto loro. 3 in 2/4 è 3 contro 2; 3 in 4/4 è 3 contro 4."
+  rhythm_after: "Lo swing ha bisogno di coppie di suddivisioni, come crome o semicrome, quindi è spento per i gruppi irregolari."
+  practice_title: "5. Studiare fino all’andamento"
   practice_text: "Inizia un passaggio difficile a un andamento che suoni pulito, poi lascia che il metronomo ti spinga:"
   practice_steps:
     - "Apri le <strong>Impostazioni</strong> %gear% e attiva l’<strong>Aumento automatico del BPM</strong>."
@@ -276,8 +324,13 @@ guide:
     - "Suona. A ogni intervallo l’andamento passa all’<strong>indicazione successiva</strong> — Andante 76 → Moderato 108 → Allegro 120… — fino a Prestissimo. Conta solo mentre il metronomo suona."
   practice_after: "Per salire più piano, lascia disattivato l’aumento automatico e premi <kbd>↑</kbd> qualche BPM alla volta tra una ripetizione e l’altra."
   practice_alt: "Attivando l’aumento automatico nelle Impostazioni compare il cursore dell’intervallo, su un minuto"
-  remember_title: "5. La prossima volta"
-  remember_text: "Con <strong>Salva il BPM, il tempo musicale e la divisione ritmica</strong> attivo (predefinito), l’app si apre dove l’hai lasciata. Disattivalo nelle Impostazioni per partire sempre da 120 BPM in 4/4."
+  practice_tools_title: "Altri modi di studiare"
+  practice_tools:
+    - "<strong>Battuta di conteggio:</strong> una battuta di battiti prima che parta la musica, per entrare al momento giusto."
+    - "<strong>Battute mute:</strong> suona alcune battute e silenziane altre — 3 e 1, per esempio. Se quando il clic ritorna sei avanti o indietro, il tuo tempo interno è scivolato."
+    - "<strong>Batti il tempo:</strong> tocca %tap% qualche volta insieme a una registrazione per trovarne l’andamento."
+  remember_title: "6. La prossima volta"
+  remember_text: "Con <strong>Salva il tempo e il ritmo</strong> attivo (l’impostazione predefinita), l’app si apre dove l’avevi lasciata: andamento, tempo musicale, figura e finestra Ritmo. Disattivalo nelle Impostazioni per partire sempre da 120 BPM in 4/4."
 
 download:
   eyebrow: "Scarica"
@@ -317,10 +370,10 @@ privacy:
   eyebrow: "Privacy"
   title: "Informativa sulla privacy"
   lead: "Metronom non raccoglie dati personali. Niente di ciò che fai nell’app lascia il tuo dispositivo."
-  updated: "Ultimo aggiornamento: 20 novembre 2026"
+  updated: "Ultimo aggiornamento: 2 dicembre 2026"
   sections:
     - ["Cosa raccoglie l’app", "Niente. Nessun account, nessuna statistica d’uso, nessuna pubblicità, nessuna segnalazione di arresti anomali né tracciamento di alcun tipo. L’app Android non chiede nemmeno l’accesso a internet."]
-    - ["Cosa resta sul tuo dispositivo", "Le tue impostazioni — tempo, metro, figura, tema, lingua e uscita audio — sono salvate sul dispositivo, solo per ripristinarle la prossima volta che apri l’app. Disinstallare l’app le elimina. Su Android sono escluse dai backup del dispositivo."]
+    - ["Cosa resta sul tuo dispositivo", "Le tue impostazioni — tempo, metro, figura, ritmo, tema, lingua e uscita audio — sono salvate sul dispositivo, solo per ripristinarle la prossima volta che apri l’app. Disinstallare l’app le elimina. Su Android sono escluse dai backup del dispositivo."]
     - ["Autorizzazioni Android", "<strong>Notifiche:</strong> per mostrare la notifica con il tempo, il metro e Ferma/Riprendi mentre il metronomo suona.", "<strong>Servizio in primo piano (riproduzione multimediale):</strong> per far continuare il metronomo quando cambi app o spegni lo schermo. Termina quando fermi il metronomo dalla notifica e la chiudi, o chiudi l’app dalle app recenti."]
     - ["Link e aggiornamenti", "Il pulsante Aiuto apre questo sito nel browser. Il sito è ospitato su GitHub Pages e la sua pagina Scarica interroga l’API di GitHub per conoscere l’ultima versione; a queste richieste si applica l’<a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">informativa sulla privacy di GitHub</a>.", "Su macOS, una volta al giorno Metronom cerca una nuova versione su GitHub. Il controllo non invia dati personali, solo la richiesta che farebbe qualsiasi browser per scaricare un file."]
     - ["Bambini", "Metronom è adatto a tutte le età e non raccoglie dati di nessuno, bambini compresi."]

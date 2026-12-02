@@ -25,7 +25,7 @@
     <p>{{ g.tempo_text }}</p>
     <div class="callout"><p>{{ g.tempo_callout }}</p></div>
     <h3>{{ g.tempo_change_title }}</h3>
-    <ul>{% for li in g.tempo_change %}<li>{{ li }}</li>{% endfor %}</ul>
+    <ul>{% for li in g.tempo_change %}<li>{% include tr.html s=li %}</li>{% endfor %}</ul>
     <h3>{{ g.markings_title }}</h3>
     <p>{{ g.markings_text }}</p>
     <ul class="markings">
@@ -60,10 +60,11 @@
     <div class="callout">
       <p>{{ g.notes_rule }}</p>
       <p>{% include tr.html s=g.notes_rule_text %}</p>
+      <p>{% include tr.html s=g.notes_tuplets %}</p>
     </div>
     <p>{{ g.notes_table_intro }}</p>
     {%- comment -%} beat note | time signatures | note:count pairs {%- endcomment -%}
-    {%- assign beats = "half|2/2, 3/2…|half:1 quarter:2 eighth:4 sixteenth:8,quarter|2/4, 3/4, 4/4…|quarter:1 eighth:2 sixteenth:4 thirtysecond:8,eighth|3/8, 5/8, 7/8…|eighth:1 sixteenth:2 thirtysecond:4,dq|6/8, 9/8, 12/8|dq:1 eighth:3 sixteenth:6" | split: "," %}
+    {%- assign beats = "half|2/2, 3/2…|half:1 quarter:2 triplet:3 eighth:4 quintuplet:5 sextuplet:6 sixteenth:8,quarter|2/4, 3/4, 4/4…|quarter:1 eighth:2 triplet:3 sixteenth:4 quintuplet:5 sextuplet:6 thirtysecond:8,eighth|2/8, 3/8, 4/8…|eighth:1 sixteenth:2 triplet:3 thirtysecond:4 quintuplet:5 sextuplet:6,sixteenth|2/16, 3/16, 4/16…|sixteenth:1 thirtysecond:2 triplet:3 quintuplet:5 sextuplet:6,dq|6/8, 9/8, 12/8|dq:1 duplet:2 eighth:3 quartuplet:4 sixteenth:6 thirtysecond:12,de|6/16, 9/16, 12/16|de:1 duplet:2 sixteenth:3 quartuplet:4 thirtysecond:6" | split: "," %}
     <div class="table-wrap">
       <table>
         <thead><tr>{% for th in g.notes_head %}<th>{{ th }}</th>{% endfor %}</tr></thead>
@@ -120,9 +121,9 @@
         <div class="fraction">
           <label>{{ g.try_beats }}<select data-numerator></select></label>
           <span>/</span>
-          <label>{{ g.try_note }}<select data-denominator><option>2</option><option selected>4</option><option>8</option></select></label>
+          <label>{{ g.try_note }}<select data-denominator><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
         </div>
-        <label>BPM<input type="number" min="40" max="300" value="120" data-bpm></label>
+        <label>BPM<input type="number" min="20" max="300" value="120" data-bpm></label>
         <button class="button explorer-play" type="button" data-play aria-pressed="false">{% include icon.html name="play" class="icon-play" %}{% include icon.html name="pause" class="icon-stop" %}<span data-play-label>{{ t.js.play }}</span></button>
       </div>
       <div class="explorer-notes" data-notes role="group" aria-label="{{ g.try_note }}"></div>
@@ -137,10 +138,17 @@
     <p>{{ g.score_text }}</p>
     <ul>{% for li in g.score_list %}<li>{% include tr.html s=li %}</li>{% endfor %}</ul>
 
+    <h2 id="rhythm">{{ g.rhythm_title }}</h2>
+    <p>{% include tr.html s=g.rhythm_text %}</p>
+    <ul>{% for li in g.rhythm_list %}<li>{% include tr.html s=li %}</li>{% endfor %}</ul>
+    <p>{{ g.rhythm_after }}</p>
+
     <h2 id="practice">{{ g.practice_title }}</h2>
     <p>{{ g.practice_text }}</p>
     <ol class="steps">{% for li in g.practice_steps %}<li>{% include tr.html s=li %}</li>{% endfor %}</ol>
     <p>{{ g.practice_after }}</p>
+    <h3>{{ g.practice_tools_title }}</h3>
+    <ul>{% for li in g.practice_tools %}<li>{% include tr.html s=li %}</li>{% endfor %}</ul>
     {% include shot.html name="settings.gif" w=460 h=772 window=true alt=g.practice_alt %}
 
     <h2 id="remember">{{ g.remember_title }}</h2>

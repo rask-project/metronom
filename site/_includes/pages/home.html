@@ -26,7 +26,7 @@
     <p class="lead">{{ h.grid_lead }}</p>
   </div>
   {%- comment -%} card key, icon, glyph (a site icon, else a note icon), link {%- endcomment -%}
-  {%- assign cards = "timing:wave:1:features/#timing,tempo:gauge:1:guide/#tempo,meter:meter:1:guide/#time-signature,notes:sixteenth-note:0:guide/#note-value,sound:speaker:1:features/#sound,bar:bars:1:features/#beat-bar,rise:rise:1:features/#auto-increment,native:window:1:features/#appearance,keyboard:keyboard:1:features/#keyboard" | split: "," %}
+  {%- assign cards = "timing:wave:1:features/#timing,tempo:gauge:1:guide/#tempo,meter:meter:1:guide/#time-signature,notes:sixteenth-note:0:guide/#note-value,sound:speaker:1:features/#sound,bar:bars:1:features/#beat-bar,rhythm:rhythm:0:features/#rhythm,rise:rise:1:features/#practice,native:window:1:features/#appearance,keyboard:keyboard:1:features/#keyboard" | split: "," %}
   <div class="feature-grid">
     {%- for card in cards %}
     {%- assign c = card | split: ":" %}
