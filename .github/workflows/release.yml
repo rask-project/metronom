@@ -70,6 +70,8 @@ jobs:
       contents: write # push the appcast
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - uses: actions/download-artifact@v8
         with:
@@ -96,9 +98,9 @@ jobs:
           fi
           BUILD=$(plutil -extract CFBundleVersion raw "$PLIST")
 
-          # The Sparkle version and checksum pinned in cmake/Sparkle.cmake.
-          SPARKLE_VERSION=$(sed -n 's/^set(METRONOM_SPARKLE_VERSION \(.*\))$/\1/p' cmake/Sparkle.cmake)
-          SPARKLE_SHA256=$(sed -n 's/^set(METRONOM_SPARKLE_SHA256 \(.*\))$/\1/p' cmake/Sparkle.cmake)
+          # The Sparkle version and checksum pinned in Rask's cmake/RaskSparkle.cmake.
+          SPARKLE_VERSION=$(sed -n 's/^set(RASK_SPARKLE_VERSION \(.*\))$/\1/p' external/rask/cmake/RaskSparkle.cmake)
+          SPARKLE_SHA256=$(sed -n 's/^set(RASK_SPARKLE_SHA256 \(.*\))$/\1/p' external/rask/cmake/RaskSparkle.cmake)
           SPARKLE="$RUNNER_TEMP/sparkle"
           mkdir -p "$SPARKLE"
           curl -fsSL --proto '=https' -o "$SPARKLE.tar.xz" \
