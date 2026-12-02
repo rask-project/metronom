@@ -6,6 +6,20 @@
     <description>Metronom releases</description>
     <language>en</language>
     <item>
+      <title>Metronom 3.3.2</title>
+      <link>https://github.com/rask-project/metronom/releases/tag/v3.3.2</link>
+      <sparkle:version>3.3.2.1000</sparkle:version>
+      <sparkle:shortVersionString>3.3.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.4</sparkle:minimumSystemVersion>
+      <pubDate>Wed, 02 Dec 2026 18:07:05 GMT</pubDate>
+      <description sparkle:format="markdown"><![CDATA[## What's new
+
+- **Rhythm dialog on phones:** with silent bars on, the Play and Silent counts now sit one under the other, and the
+  dialog no longer runs off the right edge of the screen.
+]]></description>
+      <enclosure url="https://github.com/rask-project/metronom/releases/download/v3.3.2/Metronom-3.3.2-macos-arm64.zip" length="57812040" type="application/octet-stream" sparkle:edSignature="CpwnMMia0UzxgeAMkZKRGnIcvtc+KgteoSW670tN1UIoSWvBv59nseG7z5VdLI/xt+4ChvZC/Bll65tGKnL1CA=="/>
+    </item>
+    <item>
       <title>Metronom 3.3.1</title>
       <link>https://github.com/rask-project/metronom/releases/tag/v3.3.1</link>
       <sparkle:version>3.3.1.1000</sparkle:version>
