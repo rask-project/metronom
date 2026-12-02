@@ -6,6 +6,22 @@
     <description>Metronom releases</description>
     <language>en</language>
     <item>
+      <title>Metronom 3.3.1</title>
+      <link>https://github.com/rask-project/metronom/releases/tag/v3.3.1</link>
+      <sparkle:version>3.3.1.1000</sparkle:version>
+      <sparkle:shortVersionString>3.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.4</sparkle:minimumSystemVersion>
+      <pubDate>Wed, 02 Dec 2026 16:55:03 GMT</pubDate>
+      <description sparkle:format="markdown"><![CDATA[## What's new
+
+Metronom 3.3.1 brings the rhythm features of 3.3.0 to the automatic update on macOS: grouping and odd meters,
+tuplets, accents on any beat, swing, polyrhythms, count-in, silent bars and tap tempo.
+
+- **Updates on macOS:** 3.3.0 was not offered as an automatic update. 3.3.1 is, and contains everything in 3.3.0.
+]]></description>
+      <enclosure url="https://github.com/rask-project/metronom/releases/download/v3.3.1/Metronom-3.3.1-macos-arm64.zip" length="57811921" type="application/octet-stream" sparkle:edSignature="v3hjDhMK7op100d1TIHSrec/oCOF+XbwNOLrPXF1kyKtg6+Y3sq7AR/Kn/RD/LhuCkryazRl6Q4tzseLAfweAw=="/>
+    </item>
+    <item>
       <title>Metronom 3.2.0</title>
       <link>https://github.com/rask-project/metronom/releases/tag/v3.2.0</link>
       <sparkle:version>3.2.0.1000</sparkle:version>
