@@ -1,7 +1,8 @@
 #pragma once
 
 #include "PlaybackService.h"
-#include "ScreenLockInhibitor.h"
+
+#include <Rask/Platform/ScreenLockInhibitor.h>
 
 #include <QAudioDevice>
 #include <QAudioFormat>
@@ -14,6 +15,7 @@
 #include <array>
 #include <atomic>
 #include <memory>
+#include <optional>
 
 class QAudioSink;
 
@@ -39,11 +41,14 @@ class Metronome : public QObject
     Q_PROPERTY(QList<qint32> tempoMarkings READ tempoMarkings CONSTANT)
     Q_PROPERTY(QString tempoMarking READ tempoMarking NOTIFY bpmChanged)
     Q_PROPERTY(QList<QString> audioDeviceNames READ audioDeviceNames CONSTANT)
-    Q_PROPERTY(qint32 currentAudioDevice READ currentAudioDevice WRITE setCurrentAudioDevice NOTIFY
-                   currentAudioDeviceChanged)
+    Q_PROPERTY(
+        qint32 currentAudioDevice READ currentAudioDevice WRITE setCurrentAudioDevice NOTIFY currentAudioDeviceChanged
+    )
     Q_PROPERTY(bool autoIncrement READ autoIncrement WRITE setAutoIncrement NOTIFY autoIncrementChanged)
-    Q_PROPERTY(qint32 autoIncrementInterval READ autoIncrementInterval WRITE setAutoIncrementInterval NOTIFY
-                   autoIncrementIntervalChanged)
+    Q_PROPERTY(
+        qint32 autoIncrementInterval READ autoIncrementInterval WRITE setAutoIncrementInterval NOTIFY
+            autoIncrementIntervalChanged
+    )
 
 public:
     // Values are persisted in the settings: append new ones, never reorder.
@@ -160,7 +165,7 @@ private:
     QList<float> m_beatClick;
     QList<float> m_subdivisionClick;
     PlaybackService m_playbackService{[this] { start(); }, [this] { stop(); }};
-    ScreenLockInhibitor m_screenLock;
+    std::optional<rask::ScreenLockInhibitor> m_screenLock;
     QTimer m_autoIncrementTimer;
     QTimer m_positionTimer;
 

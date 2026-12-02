@@ -507,7 +507,7 @@ void Metronome::start()
     m_currentSubdivision = 0;
 
     m_running = true;
-    m_screenLock.setInhibited(true);
+    m_screenLock.emplace(QStringLiteral("Metronome is playing"));
     updatePlaybackContent();
     m_playbackService.setPlaying(true);
 
@@ -538,7 +538,7 @@ void Metronome::stop()
     }
 
     m_running = false;
-    m_screenLock.setInhibited(false);
+    m_screenLock.reset();
     m_playbackService.setPlaying(false);
 
     m_sink->stop();

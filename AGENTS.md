@@ -14,24 +14,21 @@ Guidance for AI agents working in this repository.
   install/deploy and Linux DEB packaging (CPack).
 - `Metronom/` — static QML module `metronom_qml` (URI `Metronom`): the C++ types and their QML controls.
   - `Metronome` — audio engine (`QAudioSink`), beat scheduling, auto-increment.
-  - `ScreenLockInhibitor` — keeps the screen awake while playing (see *Platform code*).
   - `PlaybackService` — Android foreground service (`android/java/.../MetronomeService.java`) that keeps the
     metronome playing in the background: a notification with Stop/Resume whose icon is the current note value
     (`android/res/drawable/ic_note_*.xml`); no-op elsewhere.
-  - `StatusBarController` — Android status bar appearance.
   - `LanguageManager` — UI language selection (QSettings `language`).
-  - `NativeWindow` — translucent, blurred window with the content under the title bar (macOS; no-op elsewhere).
   - `AppInfo` — QML singleton: Qt build/runtime versions for the About dialog, `nativeMenuBar` (macOS).
-  - `Appearance` — QML singleton: light/dark choice (QSettings `colorScheme`, a `Qt::ColorScheme`), applied with
-    `QStyleHints::setColorScheme`; `dark` is the effective result.
   - `Theme` — QML singleton (`Theme.qml`): the app colours (orange accent, backgrounds, borders), independent of the
     Controls style.
-  - `MacUpdater` — Sparkle updates and "Check for Updates…" (macOS only, started from `main.cpp`).
+- `external/rask` — git submodule of [Rask](https://github.com/rask-project/rask), the rask-project's shared modules
+  (see *Rask*): `Rask.Platform`, `Rask.Window` and, on macOS, `Rask.Updater`.
 - `MacStyle/` — Qt Quick Controls style used on macOS (static QML module, `APPLE` only); see *Controls style*.
-- `main.cpp` — `QGuiApplication` + `QQmlApplicationEngine`, selects the Controls style, loads the translator and
-  `App.Splash`.
+- `main.cpp` — `QGuiApplication` + `QQmlApplicationEngine`, moves the old light/dark settings key to Rask's
+  (`appearance/colorScheme`), selects the Controls style, loads the translator and `App.Splash`, starts
+  `rask::Updater` (macOS).
 - `android/` — Android package sources (manifest, Gradle, `SplashActivity`, icons).
-- `cmake/` — macOS `Info.plist.in`, `PruneBundle.cmake` (install step of `package-macos`) and `Sparkle.cmake`.
+- `cmake/` — macOS `Info.plist.in` and `PruneBundle.cmake` (install step of `package-macos`).
 - `docs/releases/<tag>.md` — release notes (GitHub Release and the Sparkle update dialog).
 - `docs/images/` — the site's screenshots and GIFs (macOS window over the desktop).
 - `site/` — the project's website (Jekyll, GitHub Pages: <https://rask-project.github.io/metronom/>); see
@@ -95,7 +92,7 @@ Qt Creator opens the project directly with the matching kit.
   to need shared ownership, rethink it so one object owns the thing and the others borrow it.
 - **Raw pointers are forbidden** — no `new`/`delete`, no owning raw pointers. Exceptions: the non-owning `const T *`
   above, and pointers required by C/platform APIs (Wayland, XCB, IOKit, JNI). Wrap C handles in `std::unique_ptr` with
-  a custom deleter (see `ScreenLockInhibitor`).
+  a custom deleter (as Rask's `ScreenLockInhibitor` does with its `CFString`).
 - **Exceptions are forbidden** — no `throw`, `try` or `catch`.
 - **Error handling:** fallible operations return `std::expected<T, E>` with a concrete error type (or `bool`/
   `std::optional` when there is nothing to report).
@@ -141,35 +138,39 @@ Qt Creator opens the project directly with the matching kit.
   gets a file there. Tints use `palette.accent`, which `Main.qml` sets to `Theme.accent`.
 - qmllint reports `controls-native-customize` for every `MacStyle` file: expected, the module is the style.
 
+## Rask
+
+- Shared, non-metronome behaviour lives in Rask (`external/rask`), not here: whatever a second rask-project app could
+  use — on any of the three platforms — goes there (with its own AGENTS.md rules) and Metronom uses it.
+- Used from Rask: `Appearance` (QML singleton: light/dark choice in QSettings `appearance/colorScheme`, applied with
+  `QStyleHints::setColorScheme`; `dark` is the effective result), `ScreenLockInhibitor` (held in a `std::optional` by
+  `Metronome` while playing), `StatusBar` (Android status bar icons), `NativeWindow` (translucent macOS window;
+  `supported` false elsewhere) and `Updater` (Sparkle, macOS).
+- On macOS the modules are shared libraries that `rask_embed_libraries()` copies (with Sparkle) into
+  `Contents/Frameworks`; on Linux and Android they are static and `qt_import_qml_plugins()` links their QML plugins.
+- After changing Rask, commit and push it there, then commit the new submodule commit here.
+
 ## Platform code
 
 - Use `Q_OS_MACOS`, `Q_OS_ANDROID` and `defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)` (Android also defines
   `Q_OS_LINUX`). `Q_OS_*` macros only exist after a Qt header is included.
-- Platform-specific libraries are linked per platform in `Metronom/CMakeLists.txt`: IOKit/CoreFoundation on macOS,
-  `Qt6::CorePrivate` (JNI helpers) on Android, Qt DBus on Linux. Prefer Qt/D-Bus APIs over linking X11 or Wayland
-  libraries directly.
-- `ScreenLockInhibitor`: IOPM assertion `PreventUserIdleDisplaySleep` on macOS, `FLAG_KEEP_SCREEN_ON` on Android,
-  D-Bus `org.freedesktop.ScreenSaver` + `org.freedesktop.portal.Inhibit` on Linux (works on X11 and Wayland).
-- `NativeWindow` (`Main.qml`): on macOS the window uses `ExpandedClientAreaHint | NoTitleBarBackgroundHint`, a
-  transparent `color` and the `Header` starts after the window buttons (`leadingInset`); elsewhere `translucent` is
+- Platform-specific libraries are linked per platform in `Metronom/CMakeLists.txt`: `Qt6::CorePrivate` (JNI helpers,
+  `PlaybackService`) on Android. Prefer Qt/D-Bus APIs over linking X11 or Wayland libraries directly.
+- `NativeWindow` (`Main.qml`, from Rask): on macOS the window uses `ExpandedClientAreaHint | NoTitleBarBackgroundHint`,
+  a transparent `color` and the `Header` starts after the window buttons (`leadingInset`); elsewhere `supported` is
   false and the window is unchanged.
 - macOS app icon: `resources/metronom.icns`, generated from `resources/logo.svg` by `scripts/make-macos-icon.sh`
   (run on macOS whenever the logo changes and commit the result).
 
 ## Native macOS interop
 
-- Native AppKit behaviour is written in **Objective-C++** (`Metronom/*.mm`, compiled with ARC: `-fobjc-arc`). The
-  top-level `CMakeLists.txt` enables `OBJCXX` only on Apple, and `Metronom/CMakeLists.txt` adds the `.mm` sources and
-  AppKit inside `if(APPLE)`, so Linux and Android never see them.
-- The `.mm` file exposes plain C++ functions in a C++-only header (e.g. `MacWindowEffects.h`); the QML type calls them
-  under `#ifdef Q_OS_MACOS`.
-- On macOS `QWindow::winId()` is the window's `contentView` (`NSView *`), not the `NSWindow` — get the window via
-  `[nsView window]`, and only when `QGuiApplication::platformName()` is `cocoa`.
+- Native AppKit code lives in Rask (Objective-C++ there); Metronom has none. New native macOS behaviour that is not
+  metronome-specific goes into Rask.
 - **Configurable native behaviour is exposed to QML as a C++ QML type** (`QML_ELEMENT`), and QML binds its properties —
   e.g. `NativeWindow` (`window`/`color`/`alpha`). Don't reach into native code from QML; add a property instead.
 - The app menu is a QML `MenuBar` (`Main.qml`), loaded only when `AppInfo.nativeMenuBar`. Qt moves items into the
   macOS app menu by matching their text ("About…", "Settings…", "Quit…"), so those texts stay in English; any other
-  item of that menu must be added natively (see `MacUpdater.mm`).
+  item of that menu must be added natively (as Rask's `Updater` does with "Check for Updates…").
 - AppKit colors expect **0.0–1.0** components: use `QColor::redF()`/`greenF()`/`blueF()`, not `red()`/`green()`/
   `blue()`.
 
@@ -190,10 +191,10 @@ Qt Creator opens the project directly with the matching kit.
 
 ## Updates (macOS, Sparkle)
 
-- Sparkle (version and SHA-256 pinned in `cmake/Sparkle.cmake`, downloaded at configure time) is embedded in
-  `metronom.app/Contents/Frameworks`. Release builds get `SUFeedURL` (`METRONOM_UPDATE_FEED_URL`, the `appcast` branch)
+- `Rask.Updater` drives Sparkle (version and SHA-256 pinned in Rask's `cmake/RaskSparkle.cmake`, downloaded at
+  configure time), embedded in `metronom.app/Contents/Frameworks` by `rask_embed_libraries()`. Release builds get `SUFeedURL` (`METRONOM_UPDATE_FEED_URL`, the `appcast` branch)
   and `SUPublicEDKey` (`METRONOM_UPDATE_PUBLIC_KEY`, the same key as Konsoll) in `Info.plist`; Debug builds have no feed
-  and never update.
+  and never update (`rask_sparkle_plist_keys()` writes the keys).
 - Checks are daily and updates install on quit (`SUEnableAutomaticChecks`, `SUAutomaticallyUpdate`). Sparkle compares
   `CFBundleVersion`, so pre-releases sort before their release; they go in the `beta` channel, which the app does not
   read.

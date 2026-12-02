@@ -6,6 +6,9 @@ import QtQuick.Templates as T
 import QtQuick.Layouts
 import QtQuick.Effects
 
+import Rask.Platform
+import Rask.Window
+
 import Metronom
 import "Controls"
 
@@ -32,12 +35,12 @@ Window {
         if (window.isAndroid) {
             return Qt.ExpandedClientAreaHint;
         }
-        if (nativeWindow.translucent) {
+        if (nativeWindow.supported) {
             return Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint | Qt.ExpandedClientAreaHint | Qt.NoTitleBarBackgroundHint;
         }
         return Qt.defaultWindowFlags & ~Qt.WindowMaximizeButtonHint;
     }
-    color: nativeWindow.translucent ? "transparent" : "white"
+    color: nativeWindow.supported ? "transparent" : "white"
 
     onVisibleChanged: {
         if (visible) {
@@ -82,11 +85,10 @@ Window {
         window: window
         color: Theme.backgroundEnd
         alpha: 1.0
-        dark: Theme.dark
     }
 
-    StatusBarController {
-        lightStatusBar: !Theme.dark
+    StatusBar {
+        light: !Theme.dark
     }
 
     Connections {
@@ -114,12 +116,12 @@ Window {
 
         anchors.fill: parent
         background: Background {
-            visible: !nativeWindow.translucent
+            visible: !nativeWindow.supported
         }
 
         header: Header {
             title: window.title
-            translucent: nativeWindow.translucent
+            translucent: nativeWindow.supported
             leadingInset: nativeWindow.leadingInset
 
             helpButton: ToolButton {

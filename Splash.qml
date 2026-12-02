@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material as M
+import Rask.Platform
+
 import Metronom
 
 import "Controls"
@@ -29,8 +31,8 @@ Window {
         source: "Main.qml"
     }
 
-    StatusBarController {
-        lightStatusBar: !Theme.dark
+    StatusBar {
+        light: !Theme.dark
     }
 
     QtObject {

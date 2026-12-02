@@ -2,6 +2,8 @@ pragma Singleton
 
 import QtQuick
 
+import Rask.Platform
+
 // App colours, independent of the Qt Quick Controls style (Material elsewhere, macOS on macOS).
 QtObject {
     readonly property bool dark: Appearance.dark

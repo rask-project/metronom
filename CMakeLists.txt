@@ -1,12 +1,9 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21.1)
 
 set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "macOS target architecture")
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4" CACHE STRING "Minimum supported macOS version")
 
 project(Metronom VERSION 3.2.0 LANGUAGES CXX)
-if(APPLE)
-    enable_language(OBJCXX)
-endif()
 
 set(TARGET_NAME metronom)
 
@@ -73,13 +70,19 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 6.10 REQUIRED COMPONENTS Quick QuickControls2 Multimedia QmlIntegration LinguistTools)
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    find_package(Qt6 6.10 REQUIRED COMPONENTS DBus)
-endif()
 
 qt_standard_project_setup(REQUIRES 6.10)
 
-# Updates on macOS (Sparkle). The release workflow adds each tag to the appcast
+# The shared Rask modules (git submodule): appearance, screen lock, status bar, native window and, on macOS, updates.
+set(RASK_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(RASK_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(external/rask)
+set(rask_libraries Rask::Platform Rask::Window)
+if(APPLE)
+    list(APPEND rask_libraries Rask::Updater)
+endif()
+
+# Updates on macOS (Sparkle, Rask.Updater). The release workflow adds each tag to the appcast
 # (scripts/update-appcast.py). Debug builds have no feed URL and do not update themselves.
 set(METRONOM_SPARKLE_PLIST_KEYS "")
 if(APPLE)
@@ -94,24 +97,8 @@ if(APPLE)
     # the same key as Konsoll, as Sparkle recommends one key per developer.
     set(METRONOM_UPDATE_PUBLIC_KEY "hb9+LAm6J+NKJX6j3LRQL/G4iV4h1/eJOwS/lYJPDto=" CACHE STRING
         "Sparkle EdDSA public key (empty turns the updater off)")
-
-    include(cmake/Sparkle.cmake)
-
-    if(METRONOM_UPDATE_FEED_URL AND METRONOM_UPDATE_PUBLIC_KEY)
-        # Checked daily, downloaded in the background and installed on quit, without Sparkle's first-run question.
-        string(CONCAT METRONOM_SPARKLE_PLIST_KEYS
-            "\t<key>SUFeedURL</key>\n"
-            "\t<string>${METRONOM_UPDATE_FEED_URL}</string>\n"
-            "\t<key>SUPublicEDKey</key>\n"
-            "\t<string>${METRONOM_UPDATE_PUBLIC_KEY}</string>\n"
-            "\t<key>SUVerifyUpdateBeforeExtraction</key>\n"
-            "\t<true/>\n"
-            "\t<key>SUEnableAutomaticChecks</key>\n"
-            "\t<true/>\n"
-            "\t<key>SUAutomaticallyUpdate</key>\n"
-            "\t<true/>\n"
-        )
-    endif()
+    rask_sparkle_plist_keys(METRONOM_SPARKLE_PLIST_KEYS
+        FEED_URL "${METRONOM_UPDATE_FEED_URL}" PUBLIC_KEY "${METRONOM_UPDATE_PUBLIC_KEY}")
 endif()
 
 add_subdirectory(Metronom)
@@ -146,6 +133,8 @@ qt_add_qml_module(${TARGET_NAME}
         Controls/SettingsDialog.qml
         Controls/TimeSignatureDialog.qml
     IMPORTS TARGET metronom_qml
+    # For qmllint, qmlcachegen and qt_import_qml_plugins(): where Rask's modules are built.
+    IMPORT_PATH "${CMAKE_CURRENT_BINARY_DIR}/external/rask/qml"
 )
 
 set_source_files_properties(resources/qtquickcontrols2.conf PROPERTIES QT_RESOURCE_ALIAS qtquickcontrols2.conf)
@@ -198,7 +187,10 @@ target_link_libraries(${TARGET_NAME}
         Qt6::QuickControls2
         Qt6::Multimedia
         metronom_qml
+        ${rask_libraries}
 )
+# macOS: Rask's libraries (and Sparkle) go into Contents/Frameworks; static elsewhere.
+rask_embed_libraries(${TARGET_NAME} LIBRARIES ${rask_libraries})
 
 qt_add_translations(${TARGET_NAME}
     TS_FILES
@@ -215,14 +207,6 @@ install(TARGETS ${TARGET_NAME}
 )
 
 if(APPLE)
-    # ditto keeps the framework's symlinks.
-    add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
-        COMMAND rm -rf "$<TARGET_BUNDLE_DIR:${TARGET_NAME}>/Contents/Frameworks/Sparkle.framework"
-        COMMAND ditto "${SPARKLE_FRAMEWORK}" "$<TARGET_BUNDLE_DIR:${TARGET_NAME}>/Contents/Frameworks/Sparkle.framework"
-        COMMENT "Embedding Sparkle.framework"
-        VERBATIM
-    )
-
     set(deploy_tool_options_arg)
     if(METRONOM_CODESIGN_IDENTITY)
         qt_policy(SET QTP0007 NEW)

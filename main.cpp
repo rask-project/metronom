@@ -7,8 +7,37 @@
 #include <QTranslator>
 
 #ifdef Q_OS_MACOS
-#include "Metronom/MacUpdater.h"
+#include <Rask/Updater/Updater.h>
 #endif
+
+#include <utility>
+
+namespace
+{
+// The light/dark choice moved to Rask.Platform's key; versions up to 2.0.0 kept a Material theme (0 light, 1 dark).
+void migrateColorScheme()
+{
+    QSettings settings;
+    static const QString key{QStringLiteral("appearance/colorScheme")};
+    static const QString previousKey{QStringLiteral("colorScheme")};
+    static const QString materialThemeKey{QStringLiteral("theme")};
+    if (settings.contains(materialThemeKey)) {
+        const qint32 theme{settings.value(materialThemeKey).toInt()};
+        const Qt::ColorScheme scheme{
+            theme == 0   ? Qt::ColorScheme::Light
+            : theme == 1 ? Qt::ColorScheme::Dark
+                         : Qt::ColorScheme::Unknown
+        };
+        settings.setValue(key, std::to_underlying(scheme));
+        settings.remove(materialThemeKey);
+        return;
+    }
+    if (settings.contains(previousKey)) {
+        settings.setValue(key, settings.value(previousKey));
+        settings.remove(previousKey);
+    }
+}
+} // namespace
 
 int main(int argc, char *argv[])
 {
@@ -21,6 +50,7 @@ int main(int argc, char *argv[])
     );
 
     QGuiApplication app(argc, argv);
+    migrateColorScheme();
     QGuiApplication::setWindowIcon(QIcon(":/resources/logo.png"));
 
     const QString chosenLanguage{QSettings().value("language").toString()};
@@ -60,7 +90,7 @@ int main(int argc, char *argv[])
     engine.loadFromModule("App", "Splash");
 
 #ifdef Q_OS_MACOS
-    MacUpdater::start();
+    rask::Updater::shared().start();
 #endif
 
     return QGuiApplication::exec();

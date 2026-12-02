@@ -67,11 +67,22 @@ A static library exposing the engine and platform services as `QML_ELEMENT`s:
 | Class | Responsibility |
 |---|---|
 | `Metronome` | Metronome engine: BPM, note value, beat scheduling, audio output |
-| `ScreenLockInhibitor` | Keeps the screen on while running (platform-specific) |
-| `StatusBarController` | Android status-bar light/dark adaptation |
+| `PlaybackService` | Android foreground service: keeps playing in the background, notification with Stop/Resume |
 | `LanguageManager` | Language selection (applied on restart) |
-| `Appearance` | Light / dark / system choice, applied with `QStyleHints::setColorScheme` |
+| `AppInfo` | Qt versions, website and help links, native menu bar (macOS) |
 | `Theme` (QML) | App colours, independent of the Controls style |
+
+### Rask — shared modules
+
+What is not specific to a metronome comes from [Rask](https://github.com/rask-project/rask), the rask-project's shared Qt Quick modules, as a git submodule in `external/rask`:
+
+| Type | Responsibility |
+|---|---|
+| `Appearance` (`Rask.Platform`) | Light / dark / system choice, applied with `QStyleHints::setColorScheme` |
+| `ScreenLockInhibitor` (`Rask.Platform`) | Keeps the screen on while playing |
+| `StatusBar` (`Rask.Platform`) | Android status-bar icons over the light or dark theme |
+| `NativeWindow` (`Rask.Window`) | Translucent macOS window with the content under the title bar |
+| `Updater` (`Rask.Updater`) | Sparkle updates on macOS |
 
 #### Audio engine
 
@@ -83,11 +94,11 @@ A static library exposing the engine and platform services as `QML_ELEMENT`s:
 
 #### Screen-lock inhibition
 
-`ScreenLockInhibitor` is a plain C++ class with per-platform backends:
+`Metronome` holds a Rask `ScreenLockInhibitor` while it plays:
 
 - **Linux** — D-Bus: `org.freedesktop.ScreenSaver` (KDE Plasma, most X11 desktops) and the `org.freedesktop.portal.Inhibit` portal (GNOME, Flatpak), on both X11 and Wayland.
 - **macOS** — IOKit power assertion.
-- **Windows / Android** — no-op (handled by the platform).
+- **Android** — `FLAG_KEEP_SCREEN_ON` on the activity's window.
 
 ### App module (QML)
 
@@ -109,7 +120,7 @@ The source language is English. Translations live in `translations/*.ts` (pt_BR,
 
 ### Build
 
-CMake (≥ 3.16) with Qt ≥ 6.10 (`Quick`, `QuickControls2`, `Multimedia`, `QmlIntegration`, `LinguistTools`; `DBus` optional). Android builds use the Gradle project under `android/`.
+CMake (≥ 3.21) with Qt ≥ 6.10 (`Quick`, `QuickControls2`, `Multimedia`, `QmlIntegration`, `LinguistTools`; `DBus` on Linux). Clone with `--recurse-submodules` (or run `git submodule update --init`) to get `external/rask`. Android builds use the Gradle project under `android/`.
 
 ## AI-assisted development
 

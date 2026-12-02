@@ -6,6 +6,8 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Effects
 
+import Rask.Platform
+
 import Metronom
 
 Dialog {
